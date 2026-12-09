@@ -1,0 +1,2910 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FRAC-TASTIC — Interactive Pizza Fraction Lab & Game</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-cream: #FFFDF7;
+            --terracotta: #E85D04;
+            --tomato: #D00000;
+            --cheese: #FFBA08;
+            --basil: #2B9348;
+            --dark-slate: #1E293B;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--dark-slate);
+            overflow-x: hidden;
+        }
+
+        .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Custom Interactive Range Sliders */
+        input[type="range"].frac-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 14px;
+            border-radius: 999px;
+            outline: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        input[type="range"].slider-denom-a {
+            background: #FED7AA;
+            border: 2px solid #FDBA74;
+        }
+
+        input[type="range"].slider-denom-a::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #E85D04;
+            border: 4px solid #FFFFFF;
+            box-shadow: 0 3px 8px rgba(232, 93, 4, 0.45);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        input[type="range"].slider-denom-a::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+
+        input[type="range"].slider-denom-a::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #E85D04;
+            border: 4px solid #FFFFFF;
+            box-shadow: 0 3px 8px rgba(232, 93, 4, 0.45);
+            cursor: pointer;
+        }
+
+        input[type="range"].slider-numer-a {
+            background: #FECACA;
+            border: 2px solid #FCA5A5;
+        }
+
+        input[type="range"].slider-numer-a::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #D00000;
+            border: 4px solid #FFFFFF;
+            box-shadow: 0 3px 8px rgba(208, 0, 0, 0.45);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        input[type="range"].slider-numer-a::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+
+        input[type="range"].slider-numer-a::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #D00000;
+            border: 4px solid #FFFFFF;
+            box-shadow: 0 3px 8px rgba(208, 0, 0, 0.45);
+            cursor: pointer;
+        }
+
+        /* Sliders Pizza B (Tema Hijau/Kuning) */
+        input[type="range"].slider-denom-b {
+            background: #A7F3D0;
+            border: 2px solid #6EE7B7;
+        }
+
+        input[type="range"].slider-denom-b::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #15803D;
+            border: 4px solid #FFFFFF;
+            box-shadow: 0 3px 8px rgba(21, 128, 61, 0.45);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        input[type="range"].slider-denom-b::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+
+        input[type="range"].slider-denom-b::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #15803D;
+            border: 4px solid #FFFFFF;
+            box-shadow: 0 3px 8px rgba(21, 128, 61, 0.45);
+            cursor: pointer;
+        }
+
+        input[type="range"].slider-numer-b {
+            background: #FDE68A;
+            border: 2px solid #FCD34D;
+        }
+
+        input[type="range"].slider-numer-b::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #D97706;
+            border: 4px solid #FFFFFF;
+            box-shadow: 0 3px 8px rgba(217, 119, 6, 0.45);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        input[type="range"].slider-numer-b::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+
+        input[type="range"].slider-numer-b::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #D97706;
+            border: 4px solid #FFFFFF;
+            box-shadow: 0 3px 8px rgba(217, 119, 6, 0.45);
+            cursor: pointer;
+        }
+
+        /* Animasi Juring Pizza SVG */
+        .pizza-slice-group {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease, filter 0.25s ease;
+            transform-origin: 200px 200px;
+        }
+
+        .tab-active {
+            background: linear-gradient(135deg, #E85D04, #D00000);
+            color: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(232, 93, 4, 0.32);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.96); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .animate-pop {
+            animation: popIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .animate-float {
+            animation: floatSlow 3.2s ease-in-out infinite;
+        }
+
+        /* Confetti Celebration */
+        .confetti-piece {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            z-index: 9999;
+            pointer-events: none;
+            animation: confettiFall 2.3s ease-out forwards;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-8vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-200 selection:text-orange-950">
+
+    <!-- ==================== 1. HEADER & NAVIGASI UTAMA (C.O.D.E & C.R.A.P) ==================== -->
+    <header class="bg-white/95 backdrop-blur-sm border-b-2 border-orange-100 sticky top-0 z-40 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- Brand Logo & Subjudul -->
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#E85D04] to-[#D00000] flex items-center justify-center text-white shadow-md transform -rotate-3 shrink-0">
+                        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path d="M12 2L2 19.5c5.8 3.3 14.2 3.3 20 0L12 2z" fill="#FFBA08" stroke="#FFFFFF"/>
+                            <circle cx="12" cy="11" r="1.6" fill="#D00000" stroke="none"/>
+                            <circle cx="9.3" cy="15.5" r="1.6" fill="#D00000" stroke="none"/>
+                            <circle cx="14.7" cy="15.5" r="1.6" fill="#D00000" stroke="none"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#D00000]">FRAC-TASTIC</h1>
+                            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
+                                SMP/MTs • Bilangan Pecahan
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-600 font-medium">Interactive Pizza Fraction Lab &amp; Game</p>
+                    </div>
+                </div>
+
+                <!-- Status Bar Real-Time: Total Poin (XP), Gelar Koki, Progres Sesi, Toggle Suara -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl">
+                        <span class="text-[11px] font-bold text-amber-800 uppercase">XP:</span>
+                        <span id="header-score" class="font-display text-base sm:text-lg font-bold text-[#E85D04]">0</span>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">
+                        <span class="text-[11px] font-bold text-emerald-800 uppercase hidden sm:inline">Gelar:</span>
+                        <span id="header-rank" class="text-xs font-bold text-[#2B9348]">Koki Magang</span>
+                    </div>
+
+                    <div class="hidden md:flex items-center gap-1.5 bg-blue-50 border border-blue-200 px-3 py-1.5 rounded-xl">
+                        <span class="text-[11px] font-bold text-blue-800 uppercase">Progres Sesi:</span>
+                        <span id="header-session-progress" class="text-xs font-bold text-blue-700">Misi 0/3</span>
+                    </div>
+
+                    <button onclick="toggleSound()" id="btn-sound" title="Aktif/Nonaktifkan Efek Suara" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+                        🔊
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4 Tab Utama C.O.D.E -->
+            <nav aria-label="Tahapan Pembelajaran C.O.D.E" class="mt-3 pt-2.5 border-t border-slate-100 grid grid-cols-2 lg:grid-cols-4 gap-2">
+                <button onclick="switchStage('contextualize')" id="tab-contextualize" class="tab-btn tab-active flex items-center justify-between py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-bold transition">
+                    <span class="flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-full bg-white/25 flex items-center justify-center text-xs">1</span>
+                        <span>CONTEXTUALIZE</span>
+                    </span>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/20 hidden sm:inline">Cerita &amp; Konsep</span>
+                </button>
+
+                <button onclick="switchStage('operate')" id="tab-operate" class="tab-btn bg-orange-50/80 hover:bg-orange-100 text-slate-700 flex items-center justify-between py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-bold transition">
+                    <span class="flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-full bg-orange-200 text-orange-900 flex items-center justify-center text-xs">2</span>
+                        <span>OPERATE</span>
+                    </span>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-orange-200/70 text-orange-900 hidden sm:inline">Lab &amp; Banding</span>
+                </button>
+
+                <button onclick="switchStage('discover')" id="tab-discover" class="tab-btn bg-orange-50/80 hover:bg-orange-100 text-slate-700 flex items-center justify-between py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-bold transition">
+                    <span class="flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-full bg-orange-200 text-orange-900 flex items-center justify-center text-xs">3</span>
+                        <span>DISCOVER</span>
+                    </span>
+                    <span id="badge-tab-discover" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">0/18 Misi</span>
+                </button>
+
+                <button onclick="switchStage('evaluate')" id="tab-evaluate" class="tab-btn bg-orange-50/80 hover:bg-orange-100 text-slate-700 flex items-center justify-between py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-bold transition">
+                    <span class="flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-full bg-orange-200 text-orange-900 flex items-center justify-center text-xs">4</span>
+                        <span>EVALUATE</span>
+                    </span>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-red-100 text-red-800">36 Pesanan</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== KONTEN UTAMA ==================== -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ==================== TAB 1: CONTEXTUALIZE ==================== -->
+        <section id="stage-contextualize" class="stage-section animate-pop space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-orange-100 shadow-sm">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Narasi Cerita Kedai FRAC-TASTIC Pizzeria -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-[#E85D04]">
+                            🍕 TAHAP 1: CONTEXTUALIZE (CERITA &amp; KONSEP DASAR)
+                        </span>
+                        <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-900 leading-tight">
+                            Selamat Datang di <span class="text-[#E85D04]">FRAC-TASTIC Pizzeria!</span>
+                        </h2>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                            Di <strong>FRAC-TASTIC Pizzeria</strong>, tidak semua pelanggan membeli satu loyang pizza utuh. Ada pelanggan yang memesan <strong>1/4 loyang</strong> untuk camilan, <strong>2/3 loyang</strong> untuk berdua, hingga <strong>5/8 loyang</strong> untuk acara keluarga. Agar setiap pesanan adil dan akurat, satu loyang pizza utuh harus dipotong menjadi bagian-bagian yang <strong>sama besar</strong>!
+                        </p>
+
+                        <!-- Kartu Anatomi Pecahan Interaktif -->
+                        <div class="bg-amber-50/90 border-2 border-amber-200 rounded-2xl p-5 space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h3 class="font-bold text-slate-800 text-xs sm:text-sm uppercase tracking-wider">Anatomi Pecahan Vertikal:</h3>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="text-xs font-semibold text-slate-500">Pilih Contoh:</span>
+                                    <button onclick="setContextExample(1, 4)" id="ctx-btn-1-4" class="ctx-ex-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-[#E85D04] text-white transition">1/4</button>
+                                    <button onclick="setContextExample(2, 3)" id="ctx-btn-2-3" class="ctx-ex-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-700 border border-amber-300 hover:bg-amber-100 transition">2/3</button>
+                                    <button onclick="setContextExample(3, 5)" id="ctx-btn-3-5" class="ctx-ex-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-700 border border-amber-300 hover:bg-amber-100 transition">3/5</button>
+                                    <button onclick="setContextExample(5, 8)" id="ctx-btn-5-8" class="ctx-ex-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-700 border border-amber-300 hover:bg-amber-100 transition">5/8</button>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row items-center gap-4">
+                                <!-- Visual Pecahan Vertikal -->
+                                <div class="bg-white px-6 py-4 rounded-2xl border-2 border-amber-300 shadow-xs flex flex-col items-center justify-center shrink-0 min-w-[115px]">
+                                    <span id="ctx-anat-numer" class="font-display text-4xl font-bold text-[#D00000] leading-none">1</span>
+                                    <span class="w-12 h-1.5 bg-slate-800 rounded-full my-2" title="Garis Bagi (Vinculum)"></span>
+                                    <span id="ctx-anat-denom" class="font-display text-4xl font-bold text-[#E85D04] leading-none">4</span>
+                                </div>
+
+                                <!-- Penjelasan Konkret Pembilang & Penyebut -->
+                                <div class="space-y-2.5 flex-grow">
+                                    <div class="bg-white p-3 rounded-xl border-l-4 border-[#D00000] shadow-2xs">
+                                        <div class="text-xs font-extrabold text-[#D00000] uppercase">Pembilang (a) — Angka di Atas Garis Bagi</div>
+                                        <p class="text-xs sm:text-sm text-slate-700 mt-0.5">
+                                            Jumlah irisan pizza yang <strong>diambil atau disajikan</strong> kepada pelanggan.
+                                        </p>
+                                    </div>
+                                    <div class="bg-white p-3 rounded-xl border-l-4 border-[#E85D04] shadow-2xs">
+                                        <div class="text-xs font-extrabold text-[#E85D04] uppercase">Penyebut (b) — Angka di Bawah Garis Bagi</div>
+                                        <p class="text-xs sm:text-sm text-slate-700 mt-0.5">
+                                            Jumlah <strong>total irisan pizza yang dipotong sama besar</strong> dari 1 loyang utuh.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CTA Besar menuju Tab Operate -->
+                        <div class="pt-1">
+                            <button onclick="switchStage('operate')" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-[#E85D04] to-[#D00000] hover:opacity-95 text-white font-display text-base sm:text-lg font-bold shadow-lg shadow-orange-200 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5">
+                                <span>🍕</span>
+                                <span>Masuk ke Operate (Lab Pizza &amp; Perbandingan)</span>
+                                <span>→</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Preview Visual SVG Pizza Interaktif -->
+                    <div class="lg:col-span-5 flex flex-col items-center justify-center bg-gradient-to-b from-orange-50 to-amber-50 rounded-3xl p-6 border border-orange-200">
+                        <div class="animate-float">
+                            <svg id="svg-pizza-context" width="250" height="250" viewBox="0 0 400 400" class="drop-shadow-xl"></svg>
+                        </div>
+                        <div class="mt-4 bg-white px-5 py-3.5 rounded-2xl border border-orange-200 shadow-xs text-center w-full max-w-sm">
+                            <p id="ctx-explanation-text" class="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed">
+                                Loyang dipotong menjadi <strong>4 irisan</strong> sama besar, lalu <strong>1 potong</strong> diangkat untuk disajikan (<strong>1/4 loyang</strong>).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 Kartu Konsep Dasar -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-white rounded-2xl p-5 border-2 border-orange-100 shadow-xs space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-orange-100 text-[#E85D04] font-display font-bold text-lg flex items-center justify-center">1</div>
+                    <h3 class="font-display text-lg font-bold text-slate-900">Bagian dari Keseluruhan</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Setiap potongan harus <strong>sama besar</strong>. Jika 1 loyang dipotong menjadi 8 irisan sama besar dan 3 irisan diambil, nilainya adalah <strong>3/8</strong>.
+                    </p>
+                </div>
+                <div class="bg-white rounded-2xl p-5 border-2 border-amber-100 shadow-xs space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 font-display font-bold text-lg flex items-center justify-center">2</div>
+                    <h3 class="font-display text-lg font-bold text-slate-900">Pecahan Senilai (=)</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Pecahan berbeda angka dapat memiliki luas pizza yang sama persis, seperti <strong>1/2</strong> loyang sama besar dengan <strong>3/6</strong> atau <strong>4/8</strong> loyang.
+                    </p>
+                </div>
+                <div class="bg-white rounded-2xl p-5 border-2 border-emerald-100 shadow-xs space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-[#2B9348] font-display font-bold text-lg flex items-center justify-center">3</div>
+                    <h3 class="font-display text-lg font-bold text-slate-900">Membandingkan Pecahan</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Semakin banyak potongan pada 1 loyang (penyebut besar), semakin kecil ukuran tiap irisannya. Jadi <strong>1/3</strong> lebih besar daripada <strong>1/5</strong>.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: OPERATE (LAB EKSPLORASI & PEMBANDINGAN 2 PIZZA) ==================== -->
+        <section id="stage-operate" class="stage-section hidden animate-pop space-y-6">
+            <!-- Header & Switch Mode Menonjol -->
+            <div class="bg-white rounded-3xl p-4 sm:p-6 border-2 border-orange-100 shadow-xs space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-[#E85D04]">🔬 Tahap 2: Operate &amp; Reifikasi Visual</span>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900">Laboratorium Eksplorasi &amp; Pembandingan Pizza</h2>
+                    </div>
+
+                    <div class="flex items-center gap-2.5">
+                        <label class="inline-flex items-center gap-2 cursor-pointer bg-slate-100 hover:bg-slate-200/80 border border-slate-300 px-3.5 py-2 rounded-xl transition">
+                            <input type="checkbox" id="toggle-slice-labels" checked onchange="refreshOperateView()" class="w-4 h-4 accent-[#E85D04] rounded">
+                            <span class="text-xs font-bold text-slate-800">🔢 Nomor Irisan</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Tombol Switch Mode Besar & Jelas -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-1.5 bg-orange-50/90 rounded-2xl border-2 border-orange-200">
+                    <button onclick="setOperateMode('single')" id="btn-mode-single" class="py-3 px-4 rounded-xl font-display text-sm sm:text-base font-bold transition flex items-center justify-center gap-2 bg-gradient-to-r from-[#E85D04] to-[#D00000] text-white shadow-md">
+                        <span>🍕</span>
+                        <span>Mode A: 1 Pizza (Eksplorasi Tunggal)</span>
+                    </button>
+                    <button onclick="setOperateMode('compare')" id="btn-mode-compare" class="py-3 px-4 rounded-xl font-display text-sm sm:text-base font-bold transition flex items-center justify-center gap-2 bg-white text-slate-700 hover:bg-amber-50 border border-orange-200">
+                        <span>⚖️</span>
+                        <span>Mode B: 2 Pizza (Pembandingan Pecahan)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ==================== MODE A: 1 PIZZA (EKSPLORASI TUNGGAL) ==================== -->
+            <div id="operate-single-view" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Visualisasi Pizza Tunggal -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-6 border-2 border-orange-100 shadow-sm flex flex-col items-center">
+                    <div class="w-full flex items-center justify-between mb-2">
+                        <span class="px-3 py-1 rounded-full bg-orange-100 text-[#E85D04] text-xs font-bold">Loyang Pizza Utama</span>
+                        <span id="badge-unit-fraction" class="text-xs font-bold text-slate-500">1 irisan = 1/4 loyang</span>
+                    </div>
+
+                    <div class="relative w-full max-w-[350px] aspect-square flex items-center justify-center my-1">
+                        <svg id="svg-pizza-main" viewBox="0 0 400 400" class="w-full h-full drop-shadow-lg select-none"></svg>
+                    </div>
+
+                    <!-- Batang Pecahan -->
+                    <div class="w-full mt-3 pt-4 border-t border-slate-100">
+                        <div class="flex justify-between items-center text-xs font-bold text-slate-600 mb-1.5">
+                            <span>Batang Pecahan (Fraction Bar):</span>
+                            <span id="bar-label-main" class="text-[#D00000]">3 / 4</span>
+                        </div>
+                        <div id="fraction-bar-main" class="w-full h-7 bg-slate-100 rounded-xl overflow-hidden border border-slate-300 flex"></div>
+                    </div>
+                </div>
+
+                <!-- Panel Kontrol Slider & Representasi Multi-Modalitas -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-orange-100 shadow-sm space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-display text-lg font-bold text-slate-800 flex items-center gap-2">
+                                <span>🎛️</span> Kontrol Irisan Pizza
+                            </h3>
+                            <button onclick="applyLabPreset(3, 4)" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 transition">↺ Reset</button>
+                        </div>
+
+                        <!-- Slider Penyebut -->
+                        <div class="bg-orange-50/80 p-4 rounded-2xl border border-orange-200 space-y-2">
+                            <div class="flex justify-between items-center">
+                                <label for="slider-denom" class="text-xs sm:text-sm font-bold text-slate-800">Penyebut (Total Irisan)</label>
+                                <div class="flex items-center gap-1.5">
+                                    <button onclick="stepMainSlider('denom', -1)" class="w-8 h-8 rounded-xl bg-white border border-orange-300 font-bold text-[#E85D04] hover:bg-orange-100 transition">-</button>
+                                    <span id="display-denom-val" class="font-display text-xl font-bold text-[#E85D04] bg-white px-3 py-0.5 rounded-xl border border-orange-200 min-w-[44px] text-center">4</span>
+                                    <button onclick="stepMainSlider('denom', 1)" class="w-8 h-8 rounded-xl bg-white border border-orange-300 font-bold text-[#E85D04] hover:bg-orange-100 transition">+</button>
+                                </div>
+                            </div>
+                            <input type="range" id="slider-denom" min="1" max="12" value="4" oninput="handleMainSliderChange()" class="frac-slider slider-denom-a">
+                            <div class="flex justify-between text-[11px] font-semibold text-slate-500">
+                                <span>1 (Utuh)</span>
+                                <span>6 irisan</span>
+                                <span>12 irisan</span>
+                            </div>
+                        </div>
+
+                        <!-- Slider Pembilang -->
+                        <div class="bg-red-50/70 p-4 rounded-2xl border border-red-200 space-y-2">
+                            <div class="flex justify-between items-center">
+                                <label for="slider-numer" class="text-xs sm:text-sm font-bold text-slate-800">Pembilang (Irisan Dipilih)</label>
+                                <div class="flex items-center gap-1.5">
+                                    <button onclick="stepMainSlider('numer', -1)" class="w-8 h-8 rounded-xl bg-white border border-red-300 font-bold text-[#D00000] hover:bg-red-100 transition">-</button>
+                                    <span id="display-numer-val" class="font-display text-xl font-bold text-[#D00000] bg-white px-3 py-0.5 rounded-xl border border-red-200 min-w-[44px] text-center">3</span>
+                                    <button onclick="stepMainSlider('numer', 1)" class="w-8 h-8 rounded-xl bg-white border border-red-300 font-bold text-[#D00000] hover:bg-red-100 transition">+</button>
+                                </div>
+                            </div>
+                            <input type="range" id="slider-numer" min="0" max="4" value="3" oninput="handleMainSliderChange()" class="frac-slider slider-numer-a">
+                            <div class="flex justify-between text-[11px] font-semibold text-slate-500">
+                                <span>0 (Kosong)</span>
+                                <span id="slider-numer-max-hint">Maks: 4 irisan</span>
+                            </div>
+                        </div>
+
+                        <!-- Preset Pecahan Populer -->
+                        <div>
+                            <span class="block text-xs font-bold text-slate-500 mb-2">Preset Cepat:</span>
+                            <div class="grid grid-cols-6 gap-1.5">
+                                <button onclick="applyLabPreset(1, 2)" class="py-1.5 rounded-xl bg-amber-50 hover:bg-amber-200 border border-amber-300 font-display font-bold text-xs sm:text-sm text-slate-800 transition">1/2</button>
+                                <button onclick="applyLabPreset(1, 3)" class="py-1.5 rounded-xl bg-amber-50 hover:bg-amber-200 border border-amber-300 font-display font-bold text-xs sm:text-sm text-slate-800 transition">1/3</button>
+                                <button onclick="applyLabPreset(1, 4)" class="py-1.5 rounded-xl bg-amber-50 hover:bg-amber-200 border border-amber-300 font-display font-bold text-xs sm:text-sm text-slate-800 transition">1/4</button>
+                                <button onclick="applyLabPreset(3, 4)" class="py-1.5 rounded-xl bg-amber-50 hover:bg-amber-200 border border-amber-300 font-display font-bold text-xs sm:text-sm text-slate-800 transition">3/4</button>
+                                <button onclick="applyLabPreset(2, 5)" class="py-1.5 rounded-xl bg-amber-50 hover:bg-amber-200 border border-amber-300 font-display font-bold text-xs sm:text-sm text-slate-800 transition">2/5</button>
+                                <button onclick="applyLabPreset(5, 8)" class="py-1.5 rounded-xl bg-amber-50 hover:bg-amber-200 border border-amber-300 font-display font-bold text-xs sm:text-sm text-slate-800 transition">5/8</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel Representasi Multi-Modalitas Real-Time -->
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-amber-200 shadow-sm space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-800">📐 Representasi Multi-Modalitas</span>
+                            <span id="simplest-form-badge" class="hidden text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-[#2B9348] border border-emerald-300">Sederhana: 1/2</span>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-3 items-center text-center">
+                            <div class="bg-amber-50 rounded-2xl p-3 border border-amber-200 flex flex-col items-center justify-center">
+                                <span class="text-[11px] font-bold text-slate-500 mb-1">Pecahan</span>
+                                <div class="inline-flex flex-col items-center font-display font-bold text-3xl leading-none">
+                                    <span id="math-numer" class="text-[#D00000]">3</span>
+                                    <span class="w-10 h-1 bg-slate-800 rounded-full my-1.5"></span>
+                                    <span id="math-denom" class="text-[#E85D04]">4</span>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200 flex flex-col items-center justify-center h-full">
+                                <span class="text-[11px] font-bold text-slate-500 mb-1">Desimal</span>
+                                <span id="math-decimal" class="font-display text-2xl sm:text-3xl font-bold text-slate-800">0.75</span>
+                            </div>
+
+                            <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200 flex flex-col items-center justify-center h-full">
+                                <span class="text-[11px] font-bold text-slate-500 mb-1">Persentase</span>
+                                <span id="math-percent" class="font-display text-2xl sm:text-3xl font-bold text-[#2B9348]">75%</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-orange-50/80 border-l-4 border-[#E85D04] p-3.5 rounded-r-xl">
+                            <p id="dynamic-explanation" class="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+                                Kamu memilih <strong>3</strong> dari <strong>4</strong> irisan pizza. Setiap 1 potong bernilai <strong>1/4</strong> bagian utuh.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="setOperateMode('compare')" class="flex-1 py-2.5 px-4 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-bold transition">
+                                ⚖️ Coba Mode 2 Pizza
+                            </button>
+                            <button onclick="switchStage('discover')" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition">
+                                Ke Misi Discover →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== MODE B: 2 PIZZA (PEMBANDINGAN PECAHAN) ==================== -->
+            <div id="operate-compare-view" class="hidden space-y-5">
+                <!-- Panel Preset Uji Konsep Perbandingan -->
+                <div class="bg-white rounded-2xl p-4 border-2 border-amber-200 shadow-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-900 flex items-center gap-1.5">
+                            <span>⚡</span> Preset Uji Konsep Perbandingan (Klik 1 Tombol):
+                        </span>
+                        <span class="text-[11px] font-semibold text-slate-500">Bandingkan Pizza A (Pepperoni) vs Pizza B (Keju &amp; Paprika)</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+                        <button onclick="applyComparePreset(1, 2, 3, 6)" class="p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-left transition">
+                            <div class="text-[11px] font-bold text-[#2B9348]">1. Pecahan Senilai</div>
+                            <div class="font-display font-bold text-sm text-slate-900">1/2 vs 3/6</div>
+                        </button>
+                        <button onclick="applyComparePreset(1, 3, 1, 5)" class="p-2.5 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-300 text-left transition">
+                            <div class="text-[11px] font-bold text-[#E85D04]">2. Pembilang Sama, Penyebut Beda</div>
+                            <div class="font-display font-bold text-sm text-slate-900">1/3 vs 1/5</div>
+                        </button>
+                        <button onclick="applyComparePreset(3, 8, 5, 8)" class="p-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-300 text-left transition">
+                            <div class="text-[11px] font-bold text-blue-700">3. Penyebut Sama, Pembilang Beda</div>
+                            <div class="font-display font-bold text-sm text-slate-900">3/8 vs 5/8</div>
+                        </button>
+                        <button onclick="applyComparePreset(3, 4, 4, 5)" class="p-2.5 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-300 text-left transition">
+                            <div class="text-[11px] font-bold text-purple-700">4. Tantangan Mendekati Utuh</div>
+                            <div class="font-display font-bold text-sm text-slate-900">3/4 vs 4/5</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tata Letak 3 Kolom: Pizza A | Panel Komparator & Analisis KPK | Pizza B -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+                    <!-- KOLOM KIRI: PIZZA A (Tema Merah/Oranye Pepperoni) -->
+                    <div class="lg:col-span-4 bg-white rounded-3xl p-5 border-2 border-red-200 shadow-sm flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="px-3 py-1 rounded-full bg-red-100 text-[#D00000] text-xs font-extrabold">🍕 PIZZA A (Pepperoni)</span>
+                                <span id="cmp-unit-a" class="text-[11px] font-bold text-slate-500">1 potong = 1/3</span>
+                            </div>
+
+                            <div class="w-full max-w-[245px] aspect-square mx-auto my-1">
+                                <svg id="svg-cmp-pizza-a" viewBox="0 0 400 400" class="w-full h-full drop-shadow-md select-none"></svg>
+                            </div>
+                        </div>
+
+                        <!-- Slider Kontrol Pizza A -->
+                        <div class="bg-red-50/70 p-3.5 rounded-2xl border border-red-200 space-y-3">
+                            <div>
+                                <div class="flex justify-between items-center text-xs font-bold mb-1">
+                                    <span class="text-slate-800">Penyebut A (Irisan):</span>
+                                    <div class="flex items-center gap-1">
+                                        <button onclick="stepComparePizza('A', 'denom', -1)" class="w-7 h-7 rounded-lg bg-white border border-orange-300 font-bold text-[#E85D04] hover:bg-orange-100">-</button>
+                                        <span id="cmp-denom-a-val" class="font-display text-base font-bold text-[#E85D04] w-7 text-center">3</span>
+                                        <button onclick="stepComparePizza('A', 'denom', 1)" class="w-7 h-7 rounded-lg bg-white border border-orange-300 font-bold text-[#E85D04] hover:bg-orange-100">+</button>
+                                    </div>
+                                </div>
+                                <input type="range" id="cmp-slider-denom-a" min="1" max="12" value="3" oninput="updateCompareDashboard()" class="frac-slider slider-denom-a">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-center text-xs font-bold mb-1">
+                                    <span class="text-slate-800">Pembilang A (Dipilih):</span>
+                                    <div class="flex items-center gap-1">
+                                        <button onclick="stepComparePizza('A', 'numer', -1)" class="w-7 h-7 rounded-lg bg-white border border-red-300 font-bold text-[#D00000] hover:bg-red-100">-</button>
+                                        <span id="cmp-numer-a-val" class="font-display text-base font-bold text-[#D00000] w-7 text-center">2</span>
+                                        <button onclick="stepComparePizza('A', 'numer', 1)" class="w-7 h-7 rounded-lg bg-white border border-red-300 font-bold text-[#D00000] hover:bg-red-100">+</button>
+                                    </div>
+                                </div>
+                                <input type="range" id="cmp-slider-numer-a" min="0" max="3" value="2" oninput="updateCompareDashboard()" class="frac-slider slider-numer-a">
+                            </div>
+                        </div>
+
+                        <!-- Ringkasan Nilai Pizza A -->
+                        <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="inline-flex flex-col items-center font-display font-bold text-xl leading-none bg-white px-3 py-1.5 rounded-xl border border-red-200">
+                                        <span id="cmp-summary-numer-a" class="text-[#D00000]">2</span>
+                                        <span class="w-6 h-0.5 bg-slate-800 my-1"></span>
+                                        <span id="cmp-summary-denom-a" class="text-[#E85D04]">3</span>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs font-bold text-slate-800">Nilai Pizza A</div>
+                                        <div id="cmp-dec-pct-a" class="text-xs font-semibold text-slate-600">0.67 • 67%</div>
+                                    </div>
+                                </div>
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-red-100 text-[#D00000]">Pizza A</span>
+                            </div>
+                            <div id="cmp-mini-bar-a" class="w-full h-4 bg-white rounded-lg overflow-hidden border border-slate-300 flex"></div>
+                        </div>
+                    </div>
+
+                    <!-- KOLOM TENGAH: PANEL KOMPARATOR & ANALISIS OTOMATIS -->
+                    <div class="lg:col-span-4 bg-white rounded-3xl p-5 border-2 border-amber-300 shadow-sm flex flex-col justify-between space-y-4">
+                        <div class="text-center">
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-900">
+                                ⚖️ Hasil Perbandingan Real-Time
+                            </span>
+                        </div>
+
+                        <!-- Kartu Simbol Perbandingan Besar (<, =, >) -->
+                        <div id="cmp-symbol-card" class="rounded-2xl p-4 border-2 border-indigo-300 bg-indigo-50/80 text-center transition-all">
+                            <div class="flex items-center justify-center gap-4">
+                                <div class="inline-flex flex-col items-center font-display font-bold text-2xl leading-none text-[#D00000]">
+                                    <span id="cmp-mid-num-a">2</span>
+                                    <span class="w-7 h-0.5 bg-slate-800 my-1"></span>
+                                    <span id="cmp-mid-den-a">3</span>
+                                </div>
+
+                                <div id="cmp-big-symbol" class="w-16 h-16 rounded-2xl bg-indigo-600 text-white font-display text-4xl font-bold flex items-center justify-center shadow-md">
+                                    &lt;
+                                </div>
+
+                                <div class="inline-flex flex-col items-center font-display font-bold text-2xl leading-none text-[#15803D]">
+                                    <span id="cmp-mid-num-b">3</span>
+                                    <span class="w-7 h-0.5 bg-slate-800 my-1"></span>
+                                    <span id="cmp-mid-den-b">4</span>
+                                </div>
+                            </div>
+                            <div id="cmp-relation-title" class="font-display text-base sm:text-lg font-bold text-indigo-900 mt-2.5">
+                                Pizza A Lebih Kecil Dari Pizza B
+                            </div>
+                        </div>
+
+                        <!-- Visualisasi Batang Pecahan Sejajar (Aligned Fraction Bars) -->
+                        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2.5">
+                            <div class="flex items-center justify-between text-[11px] font-bold text-slate-600">
+                                <span>Batang Sejajar (100% = 1 Loyang Utuh)</span>
+                                <span id="cmp-diff-badge" class="text-indigo-700">Selisih: 1/12</span>
+                            </div>
+
+                            <!-- Batang A -->
+                            <div>
+                                <div class="flex justify-between text-[11px] font-bold mb-1">
+                                    <span class="text-[#D00000]">Pizza A (<span id="cmp-aligned-lbl-a">2/3</span>)</span>
+                                    <span id="cmp-aligned-pct-a" class="text-slate-600">66.7%</span>
+                                </div>
+                                <div id="cmp-aligned-bar-a" class="w-full h-6 bg-white rounded-lg overflow-hidden border border-red-300 flex"></div>
+                            </div>
+
+                            <!-- Batang B -->
+                            <div>
+                                <div class="flex justify-between text-[11px] font-bold mb-1">
+                                    <span class="text-[#15803D]">Pizza B (<span id="cmp-aligned-lbl-b">3/4</span>)</span>
+                                    <span id="cmp-aligned-pct-b" class="text-slate-600">75%</span>
+                                </div>
+                                <div id="cmp-aligned-bar-b" class="w-full h-6 bg-white rounded-lg overflow-hidden border border-emerald-300 flex"></div>
+                            </div>
+
+                            <!-- Skala Patokan -->
+                            <div class="flex justify-between text-[10px] font-bold text-slate-400 pt-0.5">
+                                <span>0%</span>
+                                <span>25%</span>
+                                <span>50%</span>
+                                <span>75%</span>
+                                <span>100%</span>
+                            </div>
+                        </div>
+
+                        <!-- Kotak Penjelasan Matematis Otomatis (KPK & Penalaran) -->
+                        <div class="bg-amber-50/95 border-l-4 border-[#E85D04] p-3.5 rounded-r-2xl space-y-1">
+                            <div class="text-xs font-extrabold text-[#E85D04] uppercase flex items-center gap-1">
+                                <span>🧠</span> Penjelasan Matematis Otomatis:
+                            </div>
+                            <p id="cmp-math-explanation" class="text-xs sm:text-[13px] text-slate-800 leading-relaxed font-medium">
+                                Karena KPK dari 3 dan 4 adalah 12, maka 2/3 = 8/12 dan 3/4 = 9/12. Karena 8/12 &lt; 9/12, maka Pizza A lebih kecil dari Pizza B.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- KOLOM KANAN: PIZZA B (Tema Kuning/Hijau Keju & Paprika) -->
+                    <div class="lg:col-span-4 bg-white rounded-3xl p-5 border-2 border-emerald-200 shadow-sm flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="px-3 py-1 rounded-full bg-emerald-100 text-[#15803D] text-xs font-extrabold">🫑 PIZZA B (Keju &amp; Paprika)</span>
+                                <span id="cmp-unit-b" class="text-[11px] font-bold text-slate-500">1 potong = 1/4</span>
+                            </div>
+
+                            <div class="w-full max-w-[245px] aspect-square mx-auto my-1">
+                                <svg id="svg-cmp-pizza-b" viewBox="0 0 400 400" class="w-full h-full drop-shadow-md select-none"></svg>
+                            </div>
+                        </div>
+
+                        <!-- Slider Kontrol Pizza B -->
+                        <div class="bg-emerald-50/75 p-3.5 rounded-2xl border border-emerald-200 space-y-3">
+                            <div>
+                                <div class="flex justify-between items-center text-xs font-bold mb-1">
+                                    <span class="text-slate-800">Penyebut B (Irisan):</span>
+                                    <div class="flex items-center gap-1">
+                                        <button onclick="stepComparePizza('B', 'denom', -1)" class="w-7 h-7 rounded-lg bg-white border border-emerald-300 font-bold text-[#15803D] hover:bg-emerald-100">-</button>
+                                        <span id="cmp-denom-b-val" class="font-display text-base font-bold text-[#15803D] w-7 text-center">4</span>
+                                        <button onclick="stepComparePizza('B', 'denom', 1)" class="w-7 h-7 rounded-lg bg-white border border-emerald-300 font-bold text-[#15803D] hover:bg-emerald-100">+</button>
+                                    </div>
+                                </div>
+                                <input type="range" id="cmp-slider-denom-b" min="1" max="12" value="4" oninput="updateCompareDashboard()" class="frac-slider slider-denom-b">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-center text-xs font-bold mb-1">
+                                    <span class="text-slate-800">Pembilang B (Dipilih):</span>
+                                    <div class="flex items-center gap-1">
+                                        <button onclick="stepComparePizza('B', 'numer', -1)" class="w-7 h-7 rounded-lg bg-white border border-amber-300 font-bold text-amber-700 hover:bg-amber-100">-</button>
+                                        <span id="cmp-numer-b-val" class="font-display text-base font-bold text-amber-700 w-7 text-center">3</span>
+                                        <button onclick="stepComparePizza('B', 'numer', 1)" class="w-7 h-7 rounded-lg bg-white border border-amber-300 font-bold text-amber-700 hover:bg-amber-100">+</button>
+                                    </div>
+                                </div>
+                                <input type="range" id="cmp-slider-numer-b" min="0" max="4" value="3" oninput="updateCompareDashboard()" class="frac-slider slider-numer-b">
+                            </div>
+                        </div>
+
+                        <!-- Ringkasan Nilai Pizza B -->
+                        <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="inline-flex flex-col items-center font-display font-bold text-xl leading-none bg-white px-3 py-1.5 rounded-xl border border-emerald-200">
+                                        <span id="cmp-summary-numer-b" class="text-amber-700">3</span>
+                                        <span class="w-6 h-0.5 bg-slate-800 my-1"></span>
+                                        <span id="cmp-summary-denom-b" class="text-[#15803D]">4</span>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs font-bold text-slate-800">Nilai Pizza B</div>
+                                        <div id="cmp-dec-pct-b" class="text-xs font-semibold text-slate-600">0.75 • 75%</div>
+                                    </div>
+                                </div>
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-[#15803D]">Pizza B</span>
+                            </div>
+                            <div id="cmp-mini-bar-b" class="w-full h-4 bg-white rounded-lg overflow-hidden border border-slate-300 flex"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: DISCOVER (3 MISI / SESI DARI BANK 18 MISI) ==================== -->
+        <section id="stage-discover" class="stage-section hidden animate-pop space-y-6">
+            <!-- Header Sesi Discover -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-orange-100 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-[#2B9348]">🧭 Tahap 3: Discover (Penemuan Terbimbing)</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Misi Penemuan Pecahan (3 Misi / Sesi)</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Selesaikan 3 misi dalam satu sesi untuk mendapatkan <strong>Bonus +30 XP</strong>!</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button onclick="openAllMissionsModal()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold border border-slate-300 transition flex items-center gap-1.5">
+                            <span>📋</span>
+                            <span>Bank 18 Misi</span>
+                        </button>
+                        <button onclick="startNewDiscoverSession(true)" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#E85D04] to-[#D00000] hover:opacity-95 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+                            <span>🎲</span>
+                            <span>Acak / Sesi Baru (3 Misi)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bar Progres Sesi & Pelacakan Penguasaan Total -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-3 border-t border-slate-100">
+                    <div class="bg-amber-50/80 border border-amber-200 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <div id="discover-session-label" class="text-xs font-bold text-amber-950">Progres Sesi: Misi 0/3 Selesai</div>
+                            <div class="text-[11px] font-semibold text-amber-700">Bonus Sesi Lengkap: +30 XP</div>
+                        </div>
+                        <div id="discover-session-pills" class="flex items-center gap-1.5"></div>
+                    </div>
+
+                    <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+                        <div>
+                            <div id="discover-mastery-label" class="text-xs font-bold text-emerald-950">Total Penguasaan: 0 / 18 Misi Terkuasai</div>
+                            <div class="text-[11px] font-semibold text-emerald-700">Kumpulkan semua lencana konsep pecahan</div>
+                        </div>
+                        <div class="w-28 h-3 bg-white rounded-full border border-emerald-300 overflow-hidden">
+                            <div id="discover-mastery-bar" class="h-full bg-[#2B9348] transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 Kartu Misi Aktif Sesi Ini -->
+            <div id="discover-session-cards" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+
+            <!-- Meja Kerja Pembuktian Misi -->
+            <div class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-amber-200 shadow-sm">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span id="wb-mission-category" class="px-3 py-1 rounded-full bg-orange-100 text-[#E85D04] text-xs font-bold">Kategori</span>
+                            <span id="wb-mission-status" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800">Misi Aktif</span>
+                        </div>
+
+                        <h3 id="wb-mission-title" class="font-display text-xl sm:text-2xl font-bold text-slate-900">Judul Misi</h3>
+
+                        <div class="bg-amber-50/90 border-2 border-amber-200 rounded-2xl p-4">
+                            <p id="wb-mission-prompt" class="text-sm sm:text-base text-slate-800 font-medium leading-relaxed">
+                                Instruksi misi akan tampil di sini.
+                            </p>
+                        </div>
+
+                        <!-- Slider Meja Kerja Discover -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="bg-orange-50/70 p-3.5 rounded-2xl border border-orange-200 space-y-1.5">
+                                <div class="flex justify-between items-center text-xs font-bold">
+                                    <span>Penyebut (Irisan):</span>
+                                    <div class="flex items-center gap-1">
+                                        <button onclick="stepDiscoverSlider('denom', -1)" class="w-7 h-7 rounded-lg bg-white border border-orange-300 font-bold text-[#E85D04]">-</button>
+                                        <span id="disc-denom-val" class="font-display text-base text-[#E85D04] w-7 text-center">2</span>
+                                        <button onclick="stepDiscoverSlider('denom', 1)" class="w-7 h-7 rounded-lg bg-white border border-orange-300 font-bold text-[#E85D04]">+</button>
+                                    </div>
+                                </div>
+                                <input type="range" id="disc-slider-denom" min="1" max="12" value="2" oninput="updateDiscoverPizza('denom')" class="frac-slider slider-denom-a">
+                            </div>
+
+                            <div class="bg-red-50/70 p-3.5 rounded-2xl border border-red-200 space-y-1.5">
+                                <div class="flex justify-between items-center text-xs font-bold">
+                                    <span>Pembilang (Dipilih):</span>
+                                    <div class="flex items-center gap-1">
+                                        <button onclick="stepDiscoverSlider('numer', -1)" class="w-7 h-7 rounded-lg bg-white border border-red-300 font-bold text-[#D00000]">-</button>
+                                        <span id="disc-numer-val" class="font-display text-base text-[#D00000] w-7 text-center">1</span>
+                                        <button onclick="stepDiscoverSlider('numer', 1)" class="w-7 h-7 rounded-lg bg-white border border-red-300 font-bold text-[#D00000]">+</button>
+                                    </div>
+                                </div>
+                                <input type="range" id="disc-slider-numer" min="0" max="2" value="1" oninput="updateDiscoverPizza('numer')" class="frac-slider slider-numer-a">
+                            </div>
+                        </div>
+
+                        <!-- Scaffolding Hints Bertingkat -->
+                        <div id="wb-mission-hint-box-1" class="hidden bg-blue-50 border border-blue-200 rounded-2xl p-3 text-xs sm:text-sm text-blue-950 font-medium">
+                            <strong>💡 Petunjuk 1 (Konsep):</strong> <span id="wb-mission-hint-text-1"></span>
+                        </div>
+                        <div id="wb-mission-hint-box-2" class="hidden bg-purple-50 border border-purple-200 rounded-2xl p-3 text-xs sm:text-sm text-purple-950 font-medium">
+                            <strong>🎯 Petunjuk 2 (Strategi):</strong> <span id="wb-mission-hint-text-2"></span>
+                        </div>
+
+                        <!-- Feedback Misi -->
+                        <div id="wb-mission-feedback" class="hidden rounded-2xl p-3.5 border-2 text-xs sm:text-sm font-semibold animate-pop"></div>
+
+                        <!-- Tombol Aksi -->
+                        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                            <button onclick="verifyActiveDiscoverMission()" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-[#2B9348] to-emerald-600 hover:opacity-95 text-white font-bold text-xs sm:text-sm shadow-md transition flex items-center gap-2">
+                                <span>✅</span>
+                                <span>Periksa Jawaban Misi (+20 XP)</span>
+                            </button>
+                            <button onclick="requestDiscoverHint()" id="btn-disc-hint" class="px-4 py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs sm:text-sm border border-amber-300 transition flex items-center gap-1.5">
+                                <span>💡</span>
+                                <span id="btn-disc-hint-text">Minta Petunjuk (1/2)</span>
+                            </button>
+                            <button onclick="switchStage('evaluate')" class="ml-auto px-4 py-3 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs sm:text-sm transition">
+                                Ke Gim Evaluate →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Visual Pizza Workbench -->
+                    <div class="lg:col-span-5 bg-gradient-to-b from-amber-50/70 to-orange-50/70 rounded-3xl p-5 border border-amber-200 flex flex-col items-center">
+                        <div class="w-full flex justify-between items-center mb-1">
+                            <span class="text-xs font-bold text-amber-900 uppercase">Meja Pembuktian</span>
+                            <span id="disc-fraction-readout" class="font-display text-lg font-bold text-[#D00000] bg-white px-3 py-0.5 rounded-xl border border-amber-300">1 / 2</span>
+                        </div>
+                        <div class="w-full max-w-[270px] aspect-square my-1">
+                            <svg id="svg-pizza-discover" viewBox="0 0 400 400" class="w-full h-full drop-shadow-md"></svg>
+                        </div>
+                        <div class="w-full mt-2">
+                            <div class="flex justify-between text-[11px] font-bold text-slate-600 mb-1">
+                                <span>Batang Pecahan:</span>
+                                <span id="disc-bar-label" class="text-[#E85D04]">1 / 2</span>
+                            </div>
+                            <div id="fraction-bar-discover" class="w-full h-6 bg-white rounded-xl overflow-hidden border border-amber-300 flex"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: EVALUATE (GIM 36 PESANAN PELANGGAN) ==================== -->
+        <section id="stage-evaluate" class="stage-section hidden animate-pop space-y-6">
+
+            <!-- LAYAR 1: PILIHAN MODE BERMAIN -->
+            <div id="game-mode-screen" class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-orange-100 shadow-sm space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-[#D00000]">🎮 Tahap 4: Evaluate (Gim Tantangan Koki)</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Pilih Mode Tantangan FRAC-TASTIC!</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">Layani pesanan pelanggan dengan tepat untuk meraih XP, streak bonus, dan gelar Master Chef!</p>
+                    </div>
+                    <span class="px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold">
+                        📚 Bank Soal: 36 Pesanan Pelanggan Unik
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <button onclick="startEvaluateGame('campaign')" class="text-left p-5 sm:p-6 rounded-2xl border-2 border-orange-300 bg-gradient-to-br from-orange-50 to-amber-50 hover:border-[#E85D04] hover:shadow-md transition group">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-3 py-1 rounded-full bg-[#E85D04] text-white text-xs font-bold">Mode Utama • 9 Pesanan</span>
+                            <span class="text-2xl group-hover:scale-110 transition">🏆</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-slate-900">Mode Kampanye Bertingkat (9 Pesanan)</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                            Alur berjenjang: <strong>3 soal acak Level 1</strong> → <strong>3 soal acak Level 2</strong> → <strong>3 soal acak Level 3</strong>.
+                        </p>
+                    </button>
+
+                    <button onclick="startEvaluateGame('level1')" class="text-left p-5 sm:p-6 rounded-2xl border-2 border-emerald-200 bg-emerald-50/40 hover:border-[#2B9348] hover:shadow-md transition group">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-3 py-1 rounded-full bg-emerald-100 text-[#2B9348] text-xs font-bold">Pemula • 8 Pesanan Acak</span>
+                            <span class="text-2xl group-hover:scale-110 transition">🍕</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-slate-900">Latihan Level 1 (8 Pesanan Acak)</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                            Pecahan dasar &amp; pecahan satuan (penyebut 2–8) untuk memperkuat pemahaman pembilang dan penyebut.
+                        </p>
+                    </button>
+
+                    <button onclick="startEvaluateGame('level2')" class="text-left p-5 sm:p-6 rounded-2xl border-2 border-blue-200 bg-blue-50/40 hover:border-blue-500 hover:shadow-md transition group">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">Terampil • 8 Pesanan Acak</span>
+                            <span class="text-2xl group-hover:scale-110 transition">⚖️</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-slate-900">Latihan Level 2 (8 Pesanan Acak)</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                            Pecahan senilai, kelipatan potongan loyang, serta penyederhanaan pecahan.
+                        </p>
+                    </button>
+
+                    <button onclick="startEvaluateGame('level3')" class="text-left p-5 sm:p-6 rounded-2xl border-2 border-purple-200 bg-purple-50/40 hover:border-purple-500 hover:shadow-md transition group">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-bold">Master Chef • 8 Pesanan Acak</span>
+                            <span class="text-2xl group-hover:scale-110 transition">👨‍🍳</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-slate-900">Latihan Level 3 (8 Pesanan Acak)</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                            Konversi desimal, persentase, komplemen sisa loyang, serta penalaran gabungan pecahan.
+                        </p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- LAYAR 2: GAMEPLAY AKTIF -->
+            <div id="game-active-container" class="hidden space-y-5">
+                <!-- HUD Atas -->
+                <div class="bg-white rounded-2xl p-4 border-2 border-orange-200 shadow-xs flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="game-mode-badge" class="px-3 py-1 rounded-xl bg-orange-100 text-[#E85D04] text-xs font-bold">Mode Kampanye</span>
+                        <span id="game-level-badge" class="px-3 py-1 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold">Level 1: Pemula</span>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                        <div class="bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl text-xs font-bold text-amber-900">
+                            <span id="game-question-counter">Pesanan 1 / 9</span>
+                        </div>
+                        <div class="bg-orange-50 border border-orange-200 px-3 py-1.5 rounded-xl text-xs font-bold text-[#E85D04]" title="Streak Beruntun">
+                            <span id="game-streak-counter">🔥 Streak: 0</span>
+                        </div>
+                        <div class="bg-red-50 border border-red-200 px-3 py-1 rounded-xl text-base tracking-widest" title="Nyawa Koki">
+                            <span id="game-lives-display">❤️❤️❤️</span>
+                        </div>
+                        <button onclick="returnToGameModeSelect()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                            ⇄ Ganti Mode
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Area Utama: Kartu Pelanggan & Meja Pizza Interaktif -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Kartu Pelanggan & Scaffolding 2 Tingkat -->
+                    <div class="lg:col-span-6 space-y-4">
+                        <div class="bg-white rounded-3xl p-6 border-2 border-amber-300 shadow-sm space-y-4">
+                            <div class="flex items-center gap-4">
+                                <div id="customer-avatar" class="w-16 h-16 rounded-2xl bg-amber-100 border-2 border-amber-300 flex items-center justify-center text-4xl shrink-0">
+                                    🧒
+                                </div>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <h3 id="customer-name" class="font-display font-bold text-lg text-slate-900">Pelanggan</h3>
+                                        <span id="customer-tag" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-orange-100 text-[#E85D04]">Konsep</span>
+                                    </div>
+                                    <p class="text-xs text-slate-500 mt-0.5">Potong loyang dan pilih irisan pizza sesuai pesanan!</p>
+                                </div>
+                            </div>
+
+                            <!-- Cerita Pesanan -->
+                            <div class="bg-amber-50/95 border-2 border-amber-200 rounded-2xl p-4 sm:p-5">
+                                <p id="customer-order-prompt" class="text-sm sm:text-base font-bold text-slate-800 leading-relaxed">
+                                    Pesanan pelanggan akan muncul di sini.
+                                </p>
+                            </div>
+
+                            <!-- Bantuan Bertingkat 2 Tingkat -->
+                            <div class="pt-3 border-t border-slate-100 space-y-3">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="text-xs font-bold text-slate-500">Bantuan Bertingkat (Scaffolding):</span>
+                                    <button onclick="requestGameHint()" id="btn-game-hint" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold border border-amber-300 transition flex items-center gap-1.5">
+                                        <span>💡</span>
+                                        <span id="btn-game-hint-text">Minta Petunjuk (Hint 1/2)</span>
+                                    </button>
+                                </div>
+
+                                <div id="game-hint-box-1" class="hidden bg-blue-50 border border-blue-200 rounded-xl p-3 text-xs sm:text-sm text-blue-950 font-medium">
+                                    <strong>💡 Hint 1 (Konsep &amp; Penyederhanaan):</strong> <span id="game-hint-text-1"></span>
+                                </div>
+
+                                <div id="game-hint-box-2" class="hidden bg-purple-50 border border-purple-200 rounded-xl p-3 space-y-1.5">
+                                    <div class="text-xs font-bold text-purple-950">🎯 Hint 2 (Batang Target Proporsi):</div>
+                                    <div class="w-full h-5 bg-white rounded-lg border border-purple-300 overflow-hidden">
+                                        <div id="game-hint-target-bar" class="h-full bg-purple-600 transition-all duration-300" style="width: 50%"></div>
+                                    </div>
+                                    <p class="text-[11px] text-purple-800">Sesuaikan potongan pizza hingga bagian yang dipilih memiliki proporsi luas yang sama dengan batang target ungu di atas!</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Umpan Balik Hasil Penyajian -->
+                        <div id="game-feedback-banner" class="hidden rounded-2xl p-4 border-2 text-xs sm:text-sm font-medium animate-pop"></div>
+                    </div>
+
+                    <!-- Meja Pizza Interaktif -->
+                    <div class="lg:col-span-6 bg-white rounded-3xl p-6 border-2 border-orange-100 shadow-sm flex flex-col items-center">
+                        <div class="w-full flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Meja Saji Dapur</span>
+                            <div class="flex items-center gap-2 bg-orange-50 px-3 py-1 rounded-xl border border-orange-200">
+                                <span class="text-xs font-semibold text-slate-600">Sajianmu:</span>
+                                <span id="game-current-frac" class="font-display text-lg font-bold text-[#D00000]">1 / 4</span>
+                            </div>
+                        </div>
+
+                        <div class="w-full max-w-[290px] aspect-square my-1">
+                            <svg id="svg-pizza-game" viewBox="0 0 400 400" class="w-full h-full drop-shadow-lg"></svg>
+                        </div>
+
+                        <!-- Slider Penyebut & Pembilang -->
+                        <div class="w-full space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200 mt-2">
+                            <div>
+                                <div class="flex justify-between items-center text-xs font-bold mb-1">
+                                    <span class="text-slate-700">Potong Loyang (Penyebut):</span>
+                                    <div class="flex items-center gap-1">
+                                        <button onclick="stepGameSlider('denom', -1)" class="w-7 h-7 rounded-lg bg-white border border-orange-300 font-bold text-[#E85D04]">-</button>
+                                        <span id="game-denom-val" class="font-display text-base text-[#E85D04] w-7 text-center">4</span>
+                                        <button onclick="stepGameSlider('denom', 1)" class="w-7 h-7 rounded-lg bg-white border border-orange-300 font-bold text-[#E85D04]">+</button>
+                                    </div>
+                                </div>
+                                <input type="range" id="game-slider-denom" min="1" max="12" value="4" oninput="updateGamePizza('denom')" class="frac-slider slider-denom-a">
+                            </div>
+                            <div>
+                                <div class="flex justify-between items-center text-xs font-bold mb-1">
+                                    <span class="text-slate-700">Ambil Irisan (Pembilang):</span>
+                                    <div class="flex items-center gap-1">
+                                        <button onclick="stepGameSlider('numer', -1)" class="w-7 h-7 rounded-lg bg-white border border-red-300 font-bold text-[#D00000]">-</button>
+                                        <span id="game-numer-val" class="font-display text-base text-[#D00000] w-7 text-center">1</span>
+                                        <button onclick="stepGameSlider('numer', 1)" class="w-7 h-7 rounded-lg bg-white border border-red-300 font-bold text-[#D00000]">+</button>
+                                    </div>
+                                </div>
+                                <input type="range" id="game-slider-numer" min="0" max="4" value="1" oninput="updateGamePizza('numer')" class="frac-slider slider-numer-a">
+                            </div>
+                        </div>
+
+                        <div class="w-full mt-4 flex gap-3">
+                            <button onclick="submitGameOrder()" id="btn-serve-pizza" class="flex-grow py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[#2B9348] to-emerald-600 hover:opacity-95 text-white font-display text-lg font-bold shadow-lg shadow-emerald-200 transition transform active:scale-95 flex items-center justify-center gap-2">
+                                <span>🍽️</span>
+                                <span>Sajikan Pizza</span>
+                            </button>
+                            <button onclick="nextGameOrder()" id="btn-next-order" class="hidden flex-grow py-3.5 px-6 rounded-2xl bg-[#E85D04] hover:bg-[#D00000] text-white font-display text-lg font-bold shadow-lg transition flex items-center justify-center gap-2">
+                                <span>Pesanan Berikutnya</span>
+                                <span>→</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LAYAR 3: RINGKASAN HASIL RONDE -->
+            <div id="game-summary-screen" class="hidden bg-white rounded-3xl p-6 sm:p-8 border-2 border-amber-300 shadow-md text-center max-w-2xl mx-auto space-y-5 animate-pop">
+                <div id="summary-emoji" class="text-6xl">🏆</div>
+                <h3 id="summary-title" class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Ronde Selesai!</h3>
+                <p id="summary-desc" class="text-sm sm:text-base text-slate-600">Ringkasan performa koki pada ronde ini.</p>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3">
+                        <div class="text-[11px] font-bold text-amber-800 uppercase">XP Ronde</div>
+                        <div id="summary-round-score" class="font-display text-2xl font-bold text-[#E85D04] mt-0.5">0</div>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3">
+                        <div class="text-[11px] font-bold text-emerald-800 uppercase">Akurasi</div>
+                        <div id="summary-accuracy" class="font-display text-2xl font-bold text-[#2B9348] mt-0.5">100%</div>
+                    </div>
+                    <div class="bg-orange-50 border border-orange-200 rounded-2xl p-3">
+                        <div class="text-[11px] font-bold text-orange-800 uppercase">Streak Terbaik</div>
+                        <div id="summary-max-streak" class="font-display text-2xl font-bold text-[#D00000] mt-0.5">0</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
+                        <div class="text-[11px] font-bold text-slate-600 uppercase">Gelar Koki</div>
+                        <div id="summary-rank" class="font-display text-sm sm:text-base font-bold text-slate-900 mt-1">Koki Magang</div>
+                    </div>
+                </div>
+
+                <div class="pt-3 flex flex-wrap justify-center gap-3">
+                    <button onclick="restartSameGameMode()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#E85D04] to-[#D00000] hover:opacity-95 text-white font-bold text-sm shadow-md transition">
+                        🎲 Ronde Baru (Acak Soal)
+                    </button>
+                    <button onclick="returnToGameModeSelect()" class="px-6 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition">
+                        ⇄ Pilih Mode Lain
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== MODAL BANK 18 MISI DISCOVER ==================== -->
+    <div id="missions-list-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-7 border-2 border-emerald-200 shadow-2xl space-y-4 animate-pop max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div>
+                    <h3 class="font-display text-xl font-bold text-slate-900">📋 Bank 18 Misi Penemuan (Discover)</h3>
+                    <p class="text-xs text-slate-500">Daftar lengkap 18 misi eksplorasi konsep bilangan pecahan.</p>
+                </div>
+                <button onclick="closeAllMissionsModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold text-slate-600">✕</button>
+            </div>
+            <div id="all-missions-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+            <div class="pt-2 flex justify-end">
+                <button onclick="closeAllMissionsModal()" class="px-5 py-2.5 rounded-xl bg-slate-800 text-white font-bold text-sm hover:bg-slate-900 transition">
+                    Tutup Daftar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-white border-t border-orange-100 py-4 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <p><strong>FRAC-TASTIC</strong> — Interactive Pizza Fraction Lab &amp; Game (SMP/MTs)</p>
+            <p>Kerangka Pedagogis C.O.D.E • Prinsip CTML Mayer • Desain C.R.A.P</p>
+        </div>
+    </footer>
+
+    <!-- ==================== CLEAN & VALID JAVASCRIPT ==================== -->
+    <script>
+        // ==================== BANK 18 MISI DISCOVER ====================
+        const discoverMissionBank = [
+            {
+                id: 1,
+                category: "Pecahan Satuan",
+                title: "Pecahan Satuan Seperempat (1/4)",
+                prompt: "Potong loyang pizza menjadi 4 bagian sama besar, lalu ambil tepat 1 potong untuk membentuk pecahan 1/4.",
+                hint1: "Pecahan satuan memiliki pembilang bernilai 1. Penyebutnya adalah jumlah seluruh potongan loyang (4).",
+                hint2: "Geser Slider Penyebut ke angka 4 dan Slider Pembilang ke angka 1.",
+                validate: (n, d) => d === 4 && n === 1,
+                successMsg: "Tepat! 1/4 adalah pecahan satuan dari 4 irisan sama besar."
+            },
+            {
+                id: 2,
+                category: "Pecahan Biasa",
+                title: "Tiga Perdelapan Spesial (3/8)",
+                prompt: "Sajikan tepat 3 potong dari 8 bagian pizza yang sama besar (3/8).",
+                hint1: "Angka penyebut menunjukkan total potongan (8), sedangkan pembilang menunjukkan irisan yang dipilih (3).",
+                hint2: "Atur Penyebut = 8 dan Pembilang = 3.",
+                validate: (n, d) => d === 8 && n === 3,
+                successMsg: "Sempurna! 3/8 berarti 3 irisan dipilih dari 8 bagian loyang."
+            },
+            {
+                id: 3,
+                category: "Pecahan Senilai",
+                title: "Senilai 1/2 Tanpa Penyebut 2",
+                prompt: "Buat pecahan yang senilai dengan 1/2, tetapi jangan gunakan 1/2 (gunakan penyebut 4, 6, 8, 10, atau 12).",
+                hint1: "Pecahan senilai 1/2 berarti pembilangnya tepat setengah dari penyebutnya.",
+                hint2: "Pilih penyebut genap selain 2 (misal 6), lalu ambil setengahnya yaitu 3 potong (3/6).",
+                validate: (n, d) => d !== 2 && d > 0 && Math.abs((n / d) - 0.5) < 0.0001,
+                successMsg: "Hebat! Pecahanmu memiliki luas setengah loyang penuh tanpa menggunakan 1/2."
+            },
+            {
+                id: 4,
+                category: "Pecahan Senilai",
+                title: "Senilai Dua Pertiga (2/3)",
+                prompt: "Buat pecahan yang senilai dengan 2/3 menggunakan penyebut selain 3 (misal penyebut 6, 9, atau 12).",
+                hint1: "Kalikan pembilang dan penyebut 2/3 dengan bilangan bulat yang sama (2, 3, atau 4).",
+                hint2: "Coba kalikan dengan 2 menjadi 4/6, atau kalikan dengan 3 menjadi 6/9.",
+                validate: (n, d) => d !== 3 && Math.abs((n / d) - (2 / 3)) < 0.0001,
+                successMsg: "Luar biasa! Luas area pizza yang terpilih sama persis dengan 2/3 bagian."
+            },
+            {
+                id: 5,
+                category: "Pecahan Senilai",
+                title: "Senilai Tiga Perempat (3/4)",
+                prompt: "Bentuk pecahan senilai dengan 3/4 menggunakan penyebut selain 4 (contoh: perdelapan atau perduabelas).",
+                hint1: "Kalikan angka 3 dan 4 pada pecahan 3/4 dengan 2 atau 3.",
+                hint2: "Atur Penyebut = 8 dan Pembilang = 6 (6/8), atau 9/12.",
+                validate: (n, d) => d !== 4 && Math.abs((n / d) - 0.75) < 0.0001,
+                successMsg: "Benar sekali! 3/4 senilai dengan 6/8 maupun 9/12."
+            },
+            {
+                id: 6,
+                category: "Pecahan Senilai",
+                title: "Setengah dalam 10 Potongan",
+                prompt: "Potong loyang menjadi tepat 10 irisan sama besar, lalu ambil bagian yang nilainya sama dengan 1/2.",
+                hint1: "Jika 1 loyang dipotong menjadi 10 bagian, setengah bagiannya adalah 10 ÷ 2.",
+                hint2: "Atur Penyebut = 10 dan Pembilang = 5 (5/10).",
+                validate: (n, d) => d === 10 && n === 5,
+                successMsg: "Tepat! 5/10 = 1/2 loyang pizza."
+            },
+            {
+                id: 7,
+                category: "Komplemen 1 Utuh",
+                title: "Satu Utuh dari Tujuh Irisan",
+                prompt: "Tunjukkan bahwa 1 loyang utuh dapat ditulis sebagai pecahan dengan penyebut 7 (7/7).",
+                hint1: "Satu loyang utuh terjadi ketika semua potongan yang tersedia diambil seluruhnya.",
+                hint2: "Atur Penyebut = 7 dan Pembilang = 7.",
+                validate: (n, d) => d === 7 && n === 7,
+                successMsg: "Benar! Ketika pembilang sama dengan penyebut (7/7), nilainya adalah 1 utuh."
+            },
+            {
+                id: 8,
+                category: "Komplemen 1 Utuh",
+                title: "Sisa Pizza dari 8 Potong",
+                prompt: "Satu loyang dipotong menjadi 8 irisan. Jika 5/8 sudah dimakan, tunjukkan sisa pizza yang tersisa!",
+                hint1: "Sisa pizza adalah 1 loyang utuh (8/8) dikurangi bagian yang sudah dimakan (5/8).",
+                hint2: "8 - 5 = 3 potong tersisa. Atur Penyebut = 8 dan Pembilang = 3.",
+                validate: (n, d) => d === 8 && n === 3,
+                successMsg: "Tepat! Sisa pizza di loyang adalah 3/8 bagian."
+            },
+            {
+                id: 9,
+                category: "Konversi Persentase",
+                title: "Tepat 25 Persen (25%)",
+                prompt: "Atur slider hingga bagian pizza yang terpilih bernilai tepat 25% dari satu loyang utuh.",
+                hint1: "25% berarti 25/100, yang jika disederhanakan menjadi 1/4.",
+                hint2: "Kamu bisa membentuk 1/4, 2/8, atau 3/12 pada slider.",
+                validate: (n, d) => Math.abs((n / d) - 0.25) < 0.0001,
+                successMsg: "Mantap! Pecahanmu bernilai tepat 0,25 atau 25%."
+            },
+            {
+                id: 10,
+                category: "Konversi Persentase",
+                title: "Tepat 75 Persen (75%)",
+                prompt: "Buat sajian pizza yang luasnya mewakili 75% dari keseluruhan loyang.",
+                hint1: "75% sama dengan 75/100 = 3/4.",
+                hint2: "Gunakan 3/4, 6/8, atau 9/12 pada meja pembuktian.",
+                validate: (n, d) => Math.abs((n / d) - 0.75) < 0.0001,
+                successMsg: "Sempurna! Bagian terpilih tepat 75% (0,75) dari loyang."
+            },
+            {
+                id: 11,
+                category: "Konversi Desimal",
+                title: "Nilai Desimal 0,6",
+                prompt: "Bentuk pecahan pada pizza yang memiliki nilai desimal tepat 0,6.",
+                hint1: "0,6 sama dengan 6/10 atau bentuk sederhananya 3/5.",
+                hint2: "Atur Penyebut = 5 dan Pembilang = 3 (atau 6/10).",
+                validate: (n, d) => Math.abs((n / d) - 0.6) < 0.0001,
+                successMsg: "Benar! Pecahan tersebut sama dengan 0,6 (60%)."
+            },
+            {
+                id: 12,
+                category: "Konversi Desimal",
+                title: "Nilai Desimal 0,4",
+                prompt: "Atur potongan pizza agar nilai pecahannya sama dengan bilangan desimal 0,4.",
+                hint1: "0,4 berarti 4 per 10 (4/10) atau 2/5.",
+                hint2: "Coba bentuk 2/5 atau 4/10 pada slider.",
+                validate: (n, d) => Math.abs((n / d) - 0.4) < 0.0001,
+                successMsg: "Tepat sekali! Nilai desimalnya adalah 0,4."
+            },
+            {
+                id: 13,
+                category: "Perbandingan Pecahan",
+                title: "Di Antara 1/3 dan 1/2",
+                prompt: "Buat sebuah pecahan yang nilainya lebih besar dari 1/3 (0,33) tetapi lebih kecil dari 1/2 (0,50).",
+                hint1: "Ubah penyebut ke bilangan yang lebih besar seperti 5, 7, 8, atau 12 untuk menemukan pecahan di antaranya.",
+                hint2: "Contoh yang tepat: 2/5 (0,40), 3/7 (0,43), 3/8 (0,375), atau 5/12 (0,42).",
+                validate: (n, d) => (n / d) > (1 / 3) + 0.0001 && (n / d) < 0.4999,
+                successMsg: "Cerdas! Nilai pecahanmu berada tepat di antara 1/3 dan 1/2."
+            },
+            {
+                id: 14,
+                category: "Perbandingan Pecahan",
+                title: "Kurang dari Sepertiga (b >= 6)",
+                prompt: "Gunakan minimal 6 potongan (penyebut >= 6), lalu pilih irisan sehingga nilainya lebih dari 0 namun kurang dari 1/3.",
+                hint1: "Pada penyebut 6, 1/3 sama dengan 2/6. Jadi kamu perlu memilih lebih sedikit dari 2 potong.",
+                hint2: "Atur Penyebut = 6 dan Pembilang = 1 (1/6 < 1/3), atau 2/8.",
+                validate: (n, d) => d >= 6 && n > 0 && (n / d) < (1 / 3) - 0.0001,
+                successMsg: "Bagus! Pecahan tersebut lebih kecil dari 1/3 dengan penyebut minimal 6."
+            },
+            {
+                id: 15,
+                category: "Perbandingan Pecahan",
+                title: "Hampir Utuh: Lebih dari 4/5",
+                prompt: "Bentuk pecahan yang nilainya lebih besar dari 4/5 (0,8), tetapi belum mencapai 1 loyang penuh (< 1).",
+                hint1: "4/5 sama dengan 80%. Cari pecahan dengan nilai di atas 80% namun belum 100%.",
+                hint2: "Coba 5/6 (83%), 7/8 (87,5%), 9/10 (90%), atau 11/12 (92%).",
+                validate: (n, d) => (n / d) > 0.8001 && n < d,
+                successMsg: "Tepat! Porsi pizza ini lebih besar dari 4/5 namun kurang dari 1 utuh."
+            },
+            {
+                id: 16,
+                category: "Pecahan Biasa",
+                title: "Dua Perlima Bagian (2/5)",
+                prompt: "Potong pizza menjadi tepat 5 bagian sama besar dan sajikan 2 potong (2/5).",
+                hint1: "Penyebut adalah 5 dan pembilang adalah 2.",
+                hint2: "Atur Slider Penyebut ke 5 dan Slider Pembilang ke 2.",
+                validate: (n, d) => d === 5 && n === 2,
+                successMsg: "Benar! 2/5 bagian pizza telah terbentuk."
+            },
+            {
+                id: 17,
+                category: "Pecahan Senilai",
+                title: "Senilai Satu Pertiga dengan 12 Potong",
+                prompt: "Bagi loyang menjadi 12 potongan sama besar, lalu ambil irisan yang senilai dengan 1/3 loyang.",
+                hint1: "1/3 dari 12 potong adalah 12 ÷ 3 potong.",
+                hint2: "Atur Penyebut = 12 dan Pembilang = 4 (4/12).",
+                validate: (n, d) => d === 12 && n === 4,
+                successMsg: "Luar biasa! 4/12 senilai dengan 1/3."
+            },
+            {
+                id: 18,
+                category: "Komplemen 1 Utuh",
+                title: "Sisa Seperenam di Loyang (5/6)",
+                prompt: "Satu loyang dipotong 6 bagian. Jika 1/6 bagian disisakan di loyang, berapa bagian yang diangkat?",
+                hint1: "Dari 6 potongan total, 1 potong tertinggal di loyang, maka 6 - 1 potong terangkat.",
+                hint2: "Atur Penyebut = 6 dan Pembilang = 5 (5/6).",
+                validate: (n, d) => d === 6 && n === 5,
+                successMsg: "Sempurna! 5/6 loyang pizza terangkat dan menyisakan 1/6."
+            }
+        ];
+
+        // ==================== BANK 36 PESANAN PELANGGAN (12 PER LEVEL) ====================
+        const customerOrderBank = [
+            // --- LEVEL 1: PEMULA (12 PESANAN: PECAHAN DASAR & SATUAN PENYEBUT 2–8) ---
+            {
+                id: 101, level: 1, levelLabel: "Level 1: Pemula", tag: "Pecahan Dasar",
+                avatar: "🧒", customer: "Budi",
+                prompt: 'Halo Koki! Tolong sajikan tepat <span class="text-[#D00000] underline">3/4 bagian pizza</span> untuk makan siangku!',
+                targetRatio: 3 / 4,
+                validate: (n, d) => d === 4 && n === 3,
+                hint1: "Penyebut 4 berarti loyang dipotong 4 irisan sama besar, dan pembilang 3 berarti ambil 3 irisan.",
+                explanation: "3/4 berarti 3 irisan dipilih dari 4 potongan pizza sama besar."
+            },
+            {
+                id: 102, level: 1, levelLabel: "Level 1: Pemula", tag: "Pecahan Satuan",
+                avatar: "👩", customer: "Kak Sari",
+                prompt: 'Aku hanya ingin mencicipi <span class="text-[#D00000] underline">1/6 bagian pizza</span> saja ya Koki!',
+                targetRatio: 1 / 6,
+                validate: (n, d) => d === 6 && n === 1,
+                hint1: "Pecahan satuan 1/6 artinya potong loyang menjadi 6 bagian dan pilih 1 irisan.",
+                explanation: "1/6 adalah 1 irisan dari 6 bagian sama besar."
+            },
+            {
+                id: 103, level: 1, levelLabel: "Level 1: Pemula", tag: "Pecahan Dasar",
+                avatar: "👴", customer: "Kakek Tono",
+                prompt: 'Kakek pesan <span class="text-[#D00000] underline">5/8 loyang pizza</span> untuk dibawa pulang ke rumah.',
+                targetRatio: 5 / 8,
+                validate: (n, d) => d === 8 && n === 5,
+                hint1: "Geser Slider Penyebut ke angka 8 dan Slider Pembilang ke angka 5.",
+                explanation: "5/8 menunjukkan 5 irisan dari 8 potongan loyang."
+            },
+            {
+                id: 104, level: 1, levelLabel: "Level 1: Pemula", tag: "Pecahan Dasar",
+                avatar: "👧", customer: "Nadia",
+                prompt: 'Tolong potong pizza menjadi 3 bagian dan sajikan <span class="text-[#D00000] underline">2/3 loyang</span> untukku!',
+                targetRatio: 2 / 3,
+                validate: (n, d) => d === 3 && n === 2,
+                hint1: "Atur Penyebut = 3 (3 irisan) dan Pembilang = 2 (ambil 2 irisan).",
+                explanation: "2/3 loyang berarti 2 potong dari 3 irisan sama besar."
+            },
+            {
+                id: 105, level: 1, levelLabel: "Level 1: Pemula", tag: "Pecahan Satuan",
+                avatar: "🧑", customer: "Rizky",
+                prompt: 'Saya pesan <span class="text-[#D00000] underline">1/5 bagian pizza</span> yang dipotong menjadi 5 irisan.',
+                targetRatio: 1 / 5,
+                validate: (n, d) => d === 5 && n === 1,
+                hint1: "Potong menjadi 5 bagian (Penyebut = 5), lalu pilih 1 potong (Pembilang = 1).",
+                explanation: "1/5 adalah satu bagian dari lima potongan sama besar."
+            },
+            {
+                id: 106, level: 1, levelLabel: "Level 1: Pemula", tag: "Pecahan Dasar",
+                avatar: "👩‍💼", customer: "Bu Maya",
+                prompt: 'Sajikan <span class="text-[#D00000] underline">4/7 loyang pizza</span> untuk rapat kecil kami.',
+                targetRatio: 4 / 7,
+                validate: (n, d) => d === 7 && n === 4,
+                hint1: "Atur Penyebut = 7 dan Pembilang = 4.",
+                explanation: "4/7 berarti 4 irisan diambil dari 7 potongan total."
+            },
+            {
+                id: 107, level: 1, levelLabel: "Level 1: Pemula", tag: "Pecahan Satuan",
+                avatar: "👦", customer: "Fajar",
+                prompt: 'Aku mau <span class="text-[#D00000] underline">1/2 loyang pizza</span> yang dipotong tepat dua bagian sama besar!',
+                targetRatio: 1 / 2,
+                validate: (n, d) => d === 2 && n === 1,
+                hint1: "Potong loyang menjadi 2 irisan (Penyebut = 2) dan ambil 1 irisan (Pembilang = 1).",
+                explanation: "1/2 berarti setengah loyang (1 dari 2 bagian)."
+            },
+            {
+                id: 108, level: 1, levelLabel: "Level 1: Pemula", tag: "Pecahan Dasar",
+                avatar: "👵", customer: "Nenek Ani",
+                prompt: 'Potong pizza menjadi 7 bagian sama besar, lalu ambilkan <span class="text-[#D00000] underline">3/7 bagian</span>.',
+                targetRatio: 3 / 7,
+                validate: (n, d) => d === 7 && n === 3,
+                hint1: "Atur Penyebut = 7 dan Pembilang = 3.",
+                explanation: "3/7 adalah 3 irisan dari 7 bagian loyang."
+            },
+            {
+                id: 109, level: 1, levelLabel: "Level 1: Pemula", tag: "Pecahan Satuan",
+                avatar: "🧔", customer: "Om Dedi",
+                prompt: 'Cukup <span class="text-[#D00000] underline">1/8 irisan pizza</span> saja untuk teman minum kopi.',
+                targetRatio: 1 / 8,
+                validate: (n, d) => d === 8 && n === 1,
+                hint1: "Atur Penyebut = 8 dan Pembilang = 1.",
+                explanation: "1/8 adalah 1 potongan dari 8 irisan sama besar."
+            },
+            {
+                id: 110, level: 1, levelLabel: "Level 1: Pemula", tag: "Pecahan Dasar",
+                avatar: "👩‍🎓", customer: "Tia",
+                prompt: 'Tolong sajikan <span class="text-[#D00000] underline">5/6 loyang pizza</span> dengan 6 irisan sama besar!',
+                targetRatio: 5 / 6,
+                validate: (n, d) => d === 6 && n === 5,
+                hint1: "Atur Penyebut = 6 dan Pembilang = 5.",
+                explanation: "5/6 menunjukkan 5 irisan dari 6 bagian sama besar."
+            },
+            {
+                id: 111, level: 1, levelLabel: "Level 1: Pemula", tag: "Pecahan Dasar",
+                avatar: "👱‍♂️", customer: "Kevin",
+                prompt: 'Saya pesan <span class="text-[#D00000] underline">3/5 bagian pizza</span> untuk makan sore.',
+                targetRatio: 3 / 5,
+                validate: (n, d) => d === 5 && n === 3,
+                hint1: "Atur Penyebut = 5 dan Pembilang = 3.",
+                explanation: "3/5 adalah 3 dari 5 potongan pizza."
+            },
+            {
+                id: 112, level: 1, levelLabel: "Level 1: Pemula", tag: "Pecahan Satuan",
+                avatar: "🥳", customer: "Rara",
+                prompt: 'Aku ingin mencoba potongan <span class="text-[#D00000] underline">1/3 loyang pizza</span> yang dipotong 3 bagian!',
+                targetRatio: 1 / 3,
+                validate: (n, d) => d === 3 && n === 1,
+                hint1: "Potong menjadi 3 bagian (Penyebut = 3) dan pilih 1 irisan (Pembilang = 1).",
+                explanation: "1/3 adalah satu dari tiga bagian sama besar."
+            },
+
+            // --- LEVEL 2: TERAMPIL (12 PESANAN: PECAHAN SENILAI & KELIPATAN) ---
+            {
+                id: 201, level: 2, levelLabel: "Level 2: Terampil", tag: "Pecahan Senilai",
+                avatar: "👩‍🏫", customer: "Bu Rina",
+                prompt: 'Sajikan pizza yang <span class="text-[#D00000] underline">senilai dengan 1/2 loyang</span>, tetapi pisau dapur hanya bisa memotong loyang menjadi <span class="text-[#E85D04] underline">8 bagian</span>!',
+                targetRatio: 1 / 2,
+                validate: (n, d) => d === 8 && n === 4,
+                hint1: "Setengah dari 8 potongan adalah 8 ÷ 2 = 4 potong. Bentuk pecahan 4/8.",
+                explanation: "4/8 senilai dengan 1/2 karena pembilang dan penyebut dikali 4."
+            },
+            {
+                id: 202, level: 2, levelLabel: "Level 2: Terampil", tag: "Pecahan Senilai",
+                avatar: "🧑‍💼", customer: "Pak Reza",
+                prompt: 'Saya mau pizza yang <span class="text-[#D00000] underline">senilai dengan 2/3</span>, namun gunakan loyang berpotongan <span class="text-[#E85D04] underline">9 irisan</span>!',
+                targetRatio: 2 / 3,
+                validate: (n, d) => d === 9 && n === 6,
+                hint1: "Penyebut 3 menjadi 9 (dikali 3), maka pembilang 2 juga dikali 3 menjadi 6 (6/9).",
+                explanation: "6/9 senilai dengan 2/3."
+            },
+            {
+                id: 203, level: 2, levelLabel: "Level 2: Terampil", tag: "Penyederhanaan",
+                avatar: "👧", customer: "Lala",
+                prompt: 'Pecahan <strong>6/12</strong> terlalu banyak potongannya. Sajikan <span class="text-[#D00000] underline">bentuk paling sederhana</span> dari 6/12!',
+                targetRatio: 1 / 2,
+                validate: (n, d) => d === 2 && n === 1,
+                hint1: "Bagi pembilang dan penyebut 6/12 dengan FPB-nya yaitu 6, menghasilkan 1/2.",
+                explanation: "Bentuk paling sederhana dari 6/12 adalah 1/2."
+            },
+            {
+                id: 204, level: 2, levelLabel: "Level 2: Terampil", tag: "Pecahan Senilai",
+                avatar: "🧑‍💻", customer: "Mas Dani",
+                prompt: 'Tolong sajikan pizza senilai <span class="text-[#D00000] underline">1/2 loyang</span> dengan memotong loyang menjadi <span class="text-[#E85D04] underline">6 bagian</span>!',
+                targetRatio: 0.5,
+                validate: (n, d) => d === 6 && n === 3,
+                hint1: "Jika penyebut = 6, maka setengahnya adalah 3 potong (3/6).",
+                explanation: "3/6 senilai dengan 1/2 loyang."
+            },
+            {
+                id: 205, level: 2, levelLabel: "Level 2: Terampil", tag: "Pecahan Senilai",
+                avatar: "👩‍🎨", customer: "Mbak Sinta",
+                prompt: 'Aku pesan pizza senilai <span class="text-[#D00000] underline">1/4 loyang</span>, tetapi potong loyang menjadi <span class="text-[#E85D04] underline">8 bagian</span> ya!',
+                targetRatio: 0.25,
+                validate: (n, d) => d === 8 && n === 2,
+                hint1: "Kalikan pembilang dan penyebut 1/4 dengan 2 sehingga menjadi 2/8.",
+                explanation: "2/8 senilai dengan 1/4 loyang."
+            },
+            {
+                id: 206, level: 2, levelLabel: "Level 2: Terampil", tag: "Pecahan Senilai",
+                avatar: "👦", customer: "Gilang",
+                prompt: 'Buat pizza yang <span class="text-[#D00000] underline">senilai dengan 3/4</span> menggunakan loyang berpotongan <span class="text-[#E85D04] underline">12 irisan</span>!',
+                targetRatio: 0.75,
+                validate: (n, d) => d === 12 && n === 9,
+                hint1: "Penyebut 4 dikali 3 menjadi 12, maka pembilang 3 dikali 3 menjadi 9 (9/12).",
+                explanation: "9/12 senilai dengan 3/4."
+            },
+            {
+                id: 207, level: 2, levelLabel: "Level 2: Terampil", tag: "Penyederhanaan",
+                avatar: "👩‍🔬", customer: "Dr. Hana",
+                prompt: 'Sajikan <span class="text-[#D00000] underline">bentuk paling sederhana</span> dari pecahan <strong>8/12</strong>!',
+                targetRatio: 2 / 3,
+                validate: (n, d) => d === 3 && n === 2,
+                hint1: "Bagi pembilang dan penyebut 8/12 dengan 4 untuk mendapatkan 2/3.",
+                explanation: "8/12 disederhanakan menjadi 2/3."
+            },
+            {
+                id: 208, level: 2, levelLabel: "Level 2: Terampil", tag: "Pecahan Senilai",
+                avatar: "🏃‍♂️", customer: "Coach Bima",
+                prompt: 'Tim kami butuh pizza senilai <span class="text-[#D00000] underline">3/4 loyang</span> yang dipotong menjadi <span class="text-[#E85D04] underline">8 bagian</span>.',
+                targetRatio: 0.75,
+                validate: (n, d) => d === 8 && n === 6,
+                hint1: "Kalikan pembilang dan penyebut 3/4 dengan 2 menjadi 6/8.",
+                explanation: "6/8 senilai dengan 3/4 loyang pizza."
+            },
+            {
+                id: 209, level: 2, levelLabel: "Level 2: Terampil", tag: "Pecahan Senilai",
+                avatar: "🧑‍🎓", customer: "Arif",
+                prompt: 'Sajikan pizza senilai <span class="text-[#D00000] underline">1/3 loyang</span> menggunakan <span class="text-[#E85D04] underline">9 potongan</span>!',
+                targetRatio: 1 / 3,
+                validate: (n, d) => d === 9 && n === 3,
+                hint1: "1/3 dikali 3/3 menghasilkan 3/9.",
+                explanation: "3/9 senilai dengan 1/3."
+            },
+            {
+                id: 210, level: 2, levelLabel: "Level 2: Terampil", tag: "Pecahan Senilai",
+                avatar: "👩", customer: "Wulan",
+                prompt: 'Bentuk pecahan yang <span class="text-[#D00000] underline">senilai dengan 2/5</span> pada loyang berpotongan <span class="text-[#E85D04] underline">10 irisan</span>!',
+                targetRatio: 0.4,
+                validate: (n, d) => d === 10 && n === 4,
+                hint1: "Kalikan pembilang dan penyebut 2/5 dengan 2 sehingga menjadi 4/10.",
+                explanation: "4/10 senilai dengan 2/5."
+            },
+            {
+                id: 211, level: 2, levelLabel: "Level 2: Terampil", tag: "Penyederhanaan",
+                avatar: "🧔", customer: "Pak Hendra",
+                prompt: 'Sederhanakan <strong>6/9</strong> menjadi pecahan paling sederhana!',
+                targetRatio: 2 / 3,
+                validate: (n, d) => d === 3 && n === 2,
+                hint1: "Bagi pembilang dan penyebut 6/9 dengan 3 untuk mendapatkan 2/3.",
+                explanation: "6/9 disederhanakan menjadi 2/3."
+            },
+            {
+                id: 212, level: 2, levelLabel: "Level 2: Terampil", tag: "Pecahan Senilai",
+                avatar: "👧", customer: "Citra",
+                prompt: 'Sajikan pizza senilai <span class="text-[#D00000] underline">1/4 loyang</span> dengan memotong loyang menjadi <span class="text-[#E85D04] underline">12 irisan</span>!',
+                targetRatio: 0.25,
+                validate: (n, d) => d === 12 && n === 3,
+                hint1: "1/4 dari 12 irisan adalah 12 ÷ 4 = 3 irisan (3/12).",
+                explanation: "3/12 senilai dengan 1/4."
+            },
+
+            // --- LEVEL 3: MASTER CHEF (12 PESANAN: DESIMAL, PERSENTASE, SISA/KOMPLEMEN & GABUNGAN) ---
+            {
+                id: 301, level: 3, levelLabel: "Level 3: Master Chef", tag: "Persentase",
+                avatar: "⚽", customer: "Tim Futsal",
+                prompt: 'Kami memesan <span class="text-[#D00000] underline">75% dari satu loyang pizza</span>. Sajikan pecahan yang tepat!',
+                targetRatio: 0.75,
+                validate: (n, d) => Math.abs((n / d) - 0.75) < 0.0001,
+                hint1: "75% = 75/100. Sederhanakan dengan membagi pembilang dan penyebut dengan 25 menjadi 3/4.",
+                explanation: "75% sama dengan 3/4 (atau 6/8, 9/12) loyang pizza."
+            },
+            {
+                id: 302, level: 3, levelLabel: "Level 3: Master Chef", tag: "Komplemen Sisa",
+                avatar: "👩‍🍳", customer: "Chef Junior",
+                prompt: 'Satu loyang dipotong menjadi <strong>10 bagian</strong>. Jika <strong>3/10</strong> sudah terjual, sajikan <span class="text-[#D00000] underline">sisa pizza di loyang</span>!',
+                targetRatio: 7 / 10,
+                validate: (n, d) => d === 10 && n === 7,
+                hint1: "1 loyang utuh = 10/10. Sisa pizza = 10/10 - 3/10 = 7/10.",
+                explanation: "Sisa pizza adalah 10/10 - 3/10 = 7/10 loyang."
+            },
+            {
+                id: 303, level: 3, levelLabel: "Level 3: Master Chef", tag: "Konversi Desimal",
+                avatar: "👑", customer: "Ratu Kuliner",
+                prompt: 'Sajikan pizza yang nilainya tepat sama dengan bilangan desimal <span class="text-[#D00000] underline">0,6</span>!',
+                targetRatio: 0.6,
+                validate: (n, d) => Math.abs((n / d) - 0.6) < 0.0001,
+                hint1: "0,6 = 6/10, yang dapat disederhanakan menjadi 3/5.",
+                explanation: "0,6 = 6/10 = 3/5 bagian pizza."
+            },
+            {
+                id: 304, level: 3, levelLabel: "Level 3: Master Chef", tag: "Penjumlahan Pecahan",
+                avatar: "🧑‍🚀", customer: "Kapten Leo",
+                prompt: 'Gabungkan pesanan <span class="text-[#D00000] underline">1/3 pizza + 1/6 pizza</span> menjadi satu sajian!',
+                targetRatio: 0.5,
+                validate: (n, d) => Math.abs((n / d) - 0.5) < 0.0001,
+                hint1: "Ubah 1/3 menjadi 2/6, lalu jumlahkan 2/6 + 1/6 = 3/6 (= 1/2).",
+                explanation: "1/3 + 1/6 = 2/6 + 1/6 = 3/6 = 1/2."
+            },
+            {
+                id: 305, level: 3, levelLabel: "Level 3: Master Chef", tag: "Pengurangan Pecahan",
+                avatar: "🧙‍♂️", customer: "Profesor Alan",
+                prompt: 'Tersedia <strong>5/6 loyang</strong> pizza, lalu diambil <strong>1/3 loyang</strong>. Sajikan <span class="text-[#D00000] underline">sisa pizza sekarang</span>!',
+                targetRatio: 0.5,
+                validate: (n, d) => Math.abs((n / d) - 0.5) < 0.0001,
+                hint1: "Samakan penyebut: 1/3 = 2/6. Kurangi 5/6 - 2/6 = 3/6 (= 1/2).",
+                explanation: "5/6 - 1/3 = 5/6 - 2/6 = 3/6 = 1/2 loyang."
+            },
+            {
+                id: 306, level: 3, levelLabel: "Level 3: Master Chef", tag: "Konversi Desimal",
+                avatar: "👨‍👩‍👧", customer: "Keluarga Harmoni",
+                prompt: 'Kami memesan <span class="text-[#D00000] underline">0,25 loyang pizza</span>. Sajikan dalam bentuk pecahan yang sesuai!',
+                targetRatio: 0.25,
+                validate: (n, d) => Math.abs((n / d) - 0.25) < 0.0001,
+                hint1: "0,25 = 25/100 = 1/4.",
+                explanation: "0,25 sama dengan 1/4 (atau 2/8, 3/12) loyang."
+            },
+            {
+                id: 307, level: 3, levelLabel: "Level 3: Master Chef", tag: "Komplemen Sisa",
+                avatar: "🕵️", customer: "Detektif Reno",
+                prompt: 'Dari 1 loyang penuh, <strong>25%</strong> diberikan ke adik dan <strong>1/2</strong> dimakan kakak. Sajikan <span class="text-[#D00000] underline">sisa pizza terakhir</span>!',
+                targetRatio: 0.25,
+                validate: (n, d) => Math.abs((n / d) - 0.25) < 0.0001,
+                hint1: "25% = 1/4 dan 1/2 = 2/4. Total terpakai 3/4, sehingga sisanya 1 - 3/4 = 1/4.",
+                explanation: "Sisa pizza adalah 1 - (1/4 + 2/4) = 1/4 loyang."
+            },
+            {
+                id: 308, level: 3, levelLabel: "Level 3: Master Chef", tag: "Penjumlahan Pecahan",
+                avatar: "🎸", customer: "Band Sekolah",
+                prompt: 'Sajikan hasil penggabungan <span class="text-[#D00000] underline">1/4 pizza + 2/3 pizza</span> pada loyang 12 potongan!',
+                targetRatio: 11 / 12,
+                validate: (n, d) => d === 12 && n === 11,
+                hint1: "Samakan penyebut ke 12 (KPK dari 4 dan 3): 1/4 = 3/12 dan 2/3 = 8/12.",
+                explanation: "1/4 + 2/3 = 3/12 + 8/12 = 11/12 loyang."
+            },
+            {
+                id: 309, level: 3, levelLabel: "Level 3: Master Chef", tag: "Persentase",
+                avatar: "👩‍⚖️", customer: "Juri Lomba",
+                prompt: 'Tolong sajikan <span class="text-[#D00000] underline">80% dari satu loyang pizza</span>!',
+                targetRatio: 0.8,
+                validate: (n, d) => Math.abs((n / d) - 0.8) < 0.0001,
+                hint1: "80% = 80/100 = 8/10 = 4/5.",
+                explanation: "80% sama dengan 4/5 (atau 8/10) loyang pizza."
+            },
+            {
+                id: 310, level: 3, levelLabel: "Level 3: Master Chef", tag: "Komplemen Sisa",
+                avatar: "🚴‍♀️", customer: "Klub Sepeda",
+                prompt: 'Sebuah loyang dibagi 12 irisan. Setelah dimakan <strong>1/3 bagian</strong>, berapa <span class="text-[#D00000] underline">sisa pizza dalam 12 potongan</span>?',
+                targetRatio: 8 / 12,
+                validate: (n, d) => d === 12 && n === 8,
+                hint1: "1/3 dari 12 potong adalah 4 potong. Sisa = 12 - 4 = 8 potong (8/12).",
+                explanation: "12/12 - 4/12 = 8/12 loyang."
+            },
+            {
+                id: 311, level: 3, levelLabel: "Level 3: Master Chef", tag: "Konversi Desimal",
+                avatar: "🎨", customer: "Sanggar Lukis",
+                prompt: 'Sajikan pizza yang nilainya sama dengan desimal <span class="text-[#D00000] underline">0,375</span> (3/8 loyang)!',
+                targetRatio: 0.375,
+                validate: (n, d) => d === 8 && n === 3,
+                hint1: "0,375 = 375/1000. Jika dibagi 125 pembilang dan penyebutnya, diperoleh 3/8.",
+                explanation: "0,375 = 3/8 loyang pizza."
+            },
+            {
+                id: 312, level: 3, levelLabel: "Level 3: Master Chef", tag: "Pengurangan Pecahan",
+                avatar: "🏅", customer: "Juara Olimpiade",
+                prompt: 'Tantangan Master! Hitung dan sajikan <span class="text-[#D00000] underline">3/4 - 1/6</span> pada loyang 12 potongan!',
+                targetRatio: 7 / 12,
+                validate: (n, d) => d === 12 && n === 7,
+                hint1: "Samakan penyebut ke 12: 3/4 = 9/12 dan 1/6 = 2/12. Kurangi 9/12 - 2/12!",
+                explanation: "3/4 - 1/6 = 9/12 - 2/12 = 7/12 loyang."
+            }
+        ];
+
+        // ==================== STATE GLOBAL APLIKASI ====================
+        const appState = {
+            score: 0,
+            soundEnabled: true,
+            currentStage: 'contextualize',
+            operate: {
+                mode: 'single', // 'single' | 'compare'
+                denom: 4,
+                numer: 3,
+                cmpDenomA: 3,
+                cmpNumerA: 2,
+                cmpDenomB: 4,
+                cmpNumerB: 3
+            },
+            discover: {
+                sessionMissionIds: [],
+                previousSessionIds: [],
+                activeMissionId: 1,
+                sessionSolvedIds: [],
+                sessionBonusAwarded: false,
+                masteredMissionIds: [],
+                hintLevel: 0,
+                denom: 2,
+                numer: 1
+            },
+            game: {
+                mode: 'campaign',
+                modeTitle: 'Mode Kampanye (9 Pesanan)',
+                activeOrders: [],
+                currentIndex: 0,
+                lives: 3,
+                streak: 0,
+                maxStreak: 0,
+                roundScore: 0,
+                correctCount: 0,
+                hintLevel: 0,
+                answeredCurrent: false,
+                denom: 4,
+                numer: 1
+            }
+        };
+
+        // ==================== WEB AUDIO API SOUND ENGINE ====================
+        let audioCtx = null;
+
+        function playSound(type) {
+            if (!appState.soundEnabled) return;
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                if (!audioCtx) audioCtx = new AudioCtx();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(620, now);
+                    gain.gain.setValueAtTime(0.05, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+                    osc.start(now);
+                    osc.stop(now + 0.045);
+                } else if (type === 'slice') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(440, now);
+                    osc.frequency.exponentialRampToValueAtTime(580, now + 0.05);
+                    gain.gain.setValueAtTime(0.055, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+                    osc.start(now);
+                    osc.stop(now + 0.055);
+                } else if (type === 'correct') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.08);
+                    osc.frequency.setValueAtTime(783.99, now + 0.16);
+                    gain.gain.setValueAtTime(0.11, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+                    osc.start(now);
+                    osc.stop(now + 0.34);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(230, now);
+                    osc.frequency.setValueAtTime(175, now + 0.12);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                    osc.start(now);
+                    osc.stop(now + 0.28);
+                } else if (type === 'win') {
+                    const notes = [523.25, 659.25, 783.99, 1046.5];
+                    osc.type = 'triangle';
+                    notes.forEach((freq, idx) => {
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+                    });
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+                    osc.start(now);
+                    osc.stop(now + 0.48);
+                }
+            } catch (err) {
+                // Ignore audio restriction if browser blocks autoplay
+            }
+        }
+
+        function toggleSound() {
+            appState.soundEnabled = !appState.soundEnabled;
+            document.getElementById('btn-sound').textContent = appState.soundEnabled ? '🔊' : '🔇';
+            if (appState.soundEnabled) playSound('click');
+        }
+
+        // ==================== HELPER MATEMATIKA ====================
+        function gcd(a, b) {
+            return b === 0 ? a : gcd(b, a % b);
+        }
+
+        function lcm(a, b) {
+            if (a === 0 || b === 0) return 0;
+            return Math.abs(a * b) / gcd(a, b);
+        }
+
+        function formatDecimal(ratio) {
+            if (Number.isInteger(ratio)) return ratio.toString();
+            return parseFloat(ratio.toFixed(3)).toString();
+        }
+
+        function formatPercent(ratio) {
+            const pct = ratio * 100;
+            return (Number.isInteger(pct) ? pct.toString() : parseFloat(pct.toFixed(1)).toString()) + '%';
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const temp = copy[i];
+                copy[i] = copy[j];
+                copy[j] = temp;
+            }
+            return copy;
+        }
+
+        // ==================== RENDERING SVG PIZZA (DUA TEMA TOPPING) ====================
+        function renderPizzaSVG(svgId, denom, numer, showLabels = false, variant = 'pepperoni') {
+            const svg = document.getElementById(svgId);
+            if (!svg) return;
+
+            const cx = 200;
+            const cy = 200;
+            const rBoard = 188;
+            const rCrust = 164;
+            const rSauce = 146;
+            const rCheese = 139;
+
+            const isVeggie = variant === 'veggie';
+            const boardFill = isVeggie ? '#ECFDF5' : '#F3E5AB';
+            const boardStroke = isVeggie ? '#6EE7B7' : '#D4A373';
+            const crustStops = isVeggie
+                ? `<stop offset="82%" stop-color="#E9C46A"/><stop offset="95%" stop-color="#D4A373"/><stop offset="100%" stop-color="#BC6C25"/>`
+                : `<stop offset="82%" stop-color="#E59849"/><stop offset="95%" stop-color="#C87528"/><stop offset="100%" stop-color="#A85B16"/>`;
+            const sauceFill = isVeggie ? '#E07A5F' : '#D00000';
+            const cheeseStops = isVeggie
+                ? `<stop offset="0%" stop-color="#FEF08A"/><stop offset="75%" stop-color="#FACC15"/><stop offset="100%" stop-color="#EAB308"/>`
+                : `<stop offset="0%" stop-color="#FFE169"/><stop offset="75%" stop-color="#FFBA08"/><stop offset="100%" stop-color="#F48C06"/>`;
+            const activeGlow = isVeggie
+                ? 'drop-shadow(0px 5px 9px rgba(21, 128, 61, 0.36))'
+                : 'drop-shadow(0px 5px 9px rgba(232, 93, 4, 0.38))';
+
+            let html = `
+                <defs>
+                    <radialGradient id="crust-${svgId}" cx="50%" cy="50%" r="50%">
+                        ${crustStops}
+                    </radialGradient>
+                    <radialGradient id="cheese-${svgId}" cx="45%" cy="45%" r="55%">
+                        ${cheeseStops}
+                    </radialGradient>
+                </defs>
+                <circle cx="${cx}" cy="${cy}" r="${rBoard}" fill="${boardFill}" stroke="${boardStroke}" stroke-width="5"/>
+                <circle cx="${cx}" cy="${cy}" r="${rCrust + 6}" fill="none" stroke="${boardStroke}" stroke-width="2" stroke-dasharray="6 6" opacity="0.7"/>
+            `;
+
+            if (denom === 1) {
+                const isSelected = numer >= 1;
+                const opacity = isSelected ? '1' : '0.26';
+                const scale = isSelected ? '1.03' : '0.96';
+                const glow = isSelected ? activeGlow : 'grayscale(45%)';
+                html += `
+                    <g style="opacity:${opacity}; transform: scale(${scale}); transform-origin: ${cx}px ${cy}px; filter: ${glow}; transition: all 0.3s ease;">
+                        <circle cx="${cx}" cy="${cy}" r="${rCrust}" fill="url(#crust-${svgId})" stroke="#9C5214" stroke-width="2"/>
+                        <circle cx="${cx}" cy="${cy}" r="${rSauce}" fill="${sauceFill}"/>
+                        <circle cx="${cx}" cy="${cy}" r="${rCheese}" fill="url(#cheese-${svgId})"/>
+                        ${generateWholeToppings(cx, cy, isVeggie)}
+                        ${showLabels ? `<circle cx="${cx}" cy="${cy - 42}" r="15" fill="#FFFFFF" stroke="${isVeggie ? '#15803D' : '#E85D04'}" stroke-width="2"/><text x="${cx}" y="${cy - 37}" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="14" fill="#1E293B">1</text>` : ''}
+                    </g>
+                `;
+                svg.innerHTML = html;
+                return;
+            }
+
+            const angleStep = (2 * Math.PI) / denom;
+            const startOffset = -Math.PI / 2;
+
+            for (let i = 0; i < denom; i++) {
+                const a1 = startOffset + i * angleStep;
+                const a2 = startOffset + (i + 1) * angleStep;
+                const midAngle = (a1 + a2) / 2;
+
+                const isSelected = i < numer;
+                const popDist = isSelected ? 10 : 0;
+                const dx = Math.cos(midAngle) * popDist;
+                const dy = Math.sin(midAngle) * popDist;
+
+                const opacity = isSelected ? '1' : '0.25';
+                const filterStyle = isSelected ? activeGlow : 'grayscale(45%)';
+
+                const crustPath = describeSector(cx, cy, rCrust, a1, a2);
+                const saucePath = describeSector(cx, cy, rSauce, a1, a2);
+                const cheesePath = describeSector(cx, cy, rCheese, a1, a2);
+
+                const t1Dist = 66;
+                const t2Dist = 108;
+                const tx1 = cx + Math.cos(midAngle) * t1Dist;
+                const ty1 = cy + Math.sin(midAngle) * t1Dist;
+
+                const spread = Math.min(angleStep * 0.24, 0.22);
+                const tx2 = cx + Math.cos(midAngle - spread) * t2Dist;
+                const ty2 = cy + Math.sin(midAngle - spread) * t2Dist;
+                const tx3 = cx + Math.cos(midAngle + spread) * t2Dist;
+                const ty3 = cy + Math.sin(midAngle + spread) * t2Dist;
+
+                const topR = Math.max(6.2, Math.min(13, 90 / denom));
+
+                const labelDist = 126;
+                const lx = cx + Math.cos(midAngle) * labelDist;
+                const ly = cy + Math.sin(midAngle) * labelDist;
+
+                let sliceToppings = '';
+                if (isVeggie) {
+                    sliceToppings = `
+                        <circle cx="${tx1.toFixed(1)}" cy="${ty1.toFixed(1)}" r="${topR.toFixed(1)}" fill="none" stroke="#15803D" stroke-width="3.5"/>
+                        ${denom <= 10 ? `
+                            <circle cx="${tx2.toFixed(1)}" cy="${ty2.toFixed(1)}" r="${(topR * 0.62).toFixed(1)}" fill="#F59E0B" stroke="#B45309" stroke-width="1"/>
+                            <circle cx="${tx3.toFixed(1)}" cy="${ty3.toFixed(1)}" r="${(topR * 0.65).toFixed(1)}" fill="none" stroke="#334155" stroke-width="2.5"/>
+                        ` : ''}
+                    `;
+                } else {
+                    sliceToppings = `
+                        <circle cx="${tx1.toFixed(1)}" cy="${ty1.toFixed(1)}" r="${topR.toFixed(1)}" fill="#B5171E" stroke="#800F13" stroke-width="1.2"/>
+                        <circle cx="${(tx1 - 2).toFixed(1)}" cy="${(ty1 - 2).toFixed(1)}" r="1.5" fill="#FFCCD5" opacity="0.75"/>
+                        ${denom <= 10 ? `
+                            <circle cx="${tx2.toFixed(1)}" cy="${ty2.toFixed(1)}" r="${(topR * 0.85).toFixed(1)}" fill="#B5171E" stroke="#800F13" stroke-width="1"/>
+                            <ellipse cx="${tx3.toFixed(1)}" cy="${ty3.toFixed(1)}" rx="${(topR * 0.7).toFixed(1)}" ry="${(topR * 0.4).toFixed(1)}" transform="rotate(${(midAngle * 180 / Math.PI).toFixed(0)} ${tx3.toFixed(1)} ${ty3.toFixed(1)})" fill="#2B9348"/>
+                        ` : ''}
+                    `;
+                }
+
+                html += `
+                    <g class="pizza-slice-group" style="transform: translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px); opacity: ${opacity}; filter: ${filterStyle};">
+                        <path d="${crustPath}" fill="url(#crust-${svgId})" stroke="#9C5214" stroke-width="1.5" stroke-linejoin="round"/>
+                        <path d="${saucePath}" fill="${sauceFill}"/>
+                        <path d="${cheesePath}" fill="url(#cheese-${svgId})"/>
+                        ${sliceToppings}
+                        <path d="${crustPath}" fill="none" stroke="${isSelected ? '#FFFFFF' : '#7F4F24'}" stroke-width="${isSelected ? '2.4' : '1.4'}" stroke-linejoin="round"/>
+                        ${showLabels ? `
+                            <circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="12" fill="#FFFFFF" stroke="${isSelected ? (isVeggie ? '#15803D' : '#D00000') : '#94A3B8'}" stroke-width="1.8"/>
+                            <text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="11" fill="#1E293B">${i + 1}</text>
+                        ` : ''}
+                    </g>
+                `;
+            }
+
+            svg.innerHTML = html;
+        }
+
+        function describeSector(cx, cy, r, startAngle, endAngle) {
+            const x1 = cx + r * Math.cos(startAngle);
+            const y1 = cy + r * Math.sin(startAngle);
+            const x2 = cx + r * Math.cos(endAngle);
+            const y2 = cy + r * Math.sin(endAngle);
+            const largeArcFlag = endAngle - startAngle > Math.PI ? 1 : 0;
+            return `M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${largeArcFlag} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z`;
+        }
+
+        function generateWholeToppings(cx, cy, isVeggie) {
+            const points = [
+                [0, 0], [-52, -45], [52, -45], [-55, 48], [55, 48],
+                [0, -82], [0, 82], [-88, 0], [88, 0]
+            ];
+            if (isVeggie) {
+                return points.map(([dx, dy], idx) => `
+                    <circle cx="${cx + dx}" cy="${cy + dy}" r="12" fill="none" stroke="#15803D" stroke-width="3.5"/>
+                    ${idx % 2 === 0 ? `<circle cx="${cx + dx + 22}" cy="${cy + dy + 12}" r="6" fill="#F59E0B"/>` : ''}
+                `).join('');
+            }
+            return points.map(([dx, dy], idx) => `
+                <circle cx="${cx + dx}" cy="${cy + dy}" r="13" fill="#B5171E" stroke="#800F13" stroke-width="1.5"/>
+                ${idx % 2 === 0 ? `<ellipse cx="${cx + dx + 20}" cy="${cy + dy + 10}" rx="8" ry="4.5" fill="#2B9348"/>` : ''}
+            `).join('');
+        }
+
+        function renderFractionBar(containerId, denom, numer, activeColorClass) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            let segments = '';
+            for (let i = 0; i < denom; i++) {
+                const isFilled = i < numer;
+                segments += `<div class="h-full flex-1 border-r last:border-r-0 border-white/80 transition-all duration-200 ${isFilled ? activeColorClass : 'bg-slate-200/75'}"></div>`;
+            }
+            container.innerHTML = segments;
+        }
+
+        // ==================== 1. NAVIGASI TAB C.O.D.E ====================
+        function switchStage(stageName) {
+            appState.currentStage = stageName;
+            document.querySelectorAll('.stage-section').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById(`stage-${stageName}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('bg-orange-50/80', 'text-slate-700');
+            });
+
+            const activeBtn = document.getElementById(`tab-${stageName}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-orange-50/80', 'text-slate-700');
+                activeBtn.classList.add('tab-active');
+            }
+
+            playSound('click');
+
+            if (stageName === 'operate') {
+                refreshOperateView();
+            } else if (stageName === 'discover') {
+                if (appState.discover.sessionMissionIds.length === 0) {
+                    startNewDiscoverSession(false);
+                } else {
+                    renderDiscoverSessionUI();
+                }
+            }
+        }
+
+        // ==================== 2. TAB CONTEXTUALIZE ====================
+        function setContextExample(numer, denom) {
+            renderPizzaSVG('svg-pizza-context', denom, numer, true, 'pepperoni');
+            document.getElementById('ctx-anat-numer').textContent = numer;
+            document.getElementById('ctx-anat-denom').textContent = denom;
+
+            document.getElementById('ctx-explanation-text').innerHTML =
+                `Loyang dipotong menjadi <strong>${denom} irisan</strong> sama besar, lalu <strong>${numer} potong</strong> diangkat untuk disajikan (<strong>${numer}/${denom} loyang</strong>).`;
+
+            document.querySelectorAll('.ctx-ex-btn').forEach(btn => {
+                btn.className = 'ctx-ex-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-700 border border-amber-300 hover:bg-amber-100 transition';
+            });
+            const activeEx = document.getElementById(`ctx-btn-${numer}-${denom}`);
+            if (activeEx) {
+                activeEx.className = 'ctx-ex-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-[#E85D04] text-white transition';
+            }
+            playSound('slice');
+        }
+
+        // ==================== 3. TAB OPERATE (MODE A & MODE B PEMBANDINGAN) ====================
+        function setOperateMode(mode) {
+            appState.operate.mode = mode;
+
+            const btnSingle = document.getElementById('btn-mode-single');
+            const btnCompare = document.getElementById('btn-mode-compare');
+            const viewSingle = document.getElementById('operate-single-view');
+            const viewCompare = document.getElementById('operate-compare-view');
+
+            if (mode === 'single') {
+                btnSingle.className = 'py-3 px-4 rounded-xl font-display text-sm sm:text-base font-bold transition flex items-center justify-center gap-2 bg-gradient-to-r from-[#E85D04] to-[#D00000] text-white shadow-md';
+                btnCompare.className = 'py-3 px-4 rounded-xl font-display text-sm sm:text-base font-bold transition flex items-center justify-center gap-2 bg-white text-slate-700 hover:bg-amber-50 border border-orange-200';
+                viewSingle.classList.remove('hidden');
+                viewCompare.classList.add('hidden');
+            } else {
+                btnCompare.className = 'py-3 px-4 rounded-xl font-display text-sm sm:text-base font-bold transition flex items-center justify-center gap-2 bg-gradient-to-r from-[#E85D04] to-[#D00000] text-white shadow-md';
+                btnSingle.className = 'py-3 px-4 rounded-xl font-display text-sm sm:text-base font-bold transition flex items-center justify-center gap-2 bg-white text-slate-700 hover:bg-amber-50 border border-orange-200';
+                viewSingle.classList.add('hidden');
+                viewCompare.classList.remove('hidden');
+            }
+
+            playSound('click');
+            refreshOperateView();
+        }
+
+        function refreshOperateView() {
+            if (appState.operate.mode === 'single') {
+                updateLabView();
+            } else {
+                updateCompareDashboard();
+            }
+        }
+
+        // --- MODE A: 1 PIZZA ---
+        function handleMainSliderChange() {
+            const denomSlider = document.getElementById('slider-denom');
+            const numerSlider = document.getElementById('slider-numer');
+
+            const d = parseInt(denomSlider.value, 10);
+            numerSlider.max = d;
+            let n = parseInt(numerSlider.value, 10);
+            if (n > d) {
+                n = d;
+                numerSlider.value = n;
+            }
+
+            appState.operate.denom = d;
+            appState.operate.numer = n;
+            playSound('slice');
+            updateLabView();
+        }
+
+        function stepMainSlider(type, delta) {
+            if (type === 'denom') {
+                const slider = document.getElementById('slider-denom');
+                slider.value = Math.max(1, Math.min(12, parseInt(slider.value, 10) + delta));
+            } else {
+                const slider = document.getElementById('slider-numer');
+                const maxVal = parseInt(document.getElementById('slider-denom').value, 10);
+                slider.value = Math.max(0, Math.min(maxVal, parseInt(slider.value, 10) + delta));
+            }
+            handleMainSliderChange();
+        }
+
+        function applyLabPreset(numer, denom) {
+            document.getElementById('slider-denom').value = denom;
+            const numerSlider = document.getElementById('slider-numer');
+            numerSlider.max = denom;
+            numerSlider.value = numer;
+            appState.operate.denom = denom;
+            appState.operate.numer = numer;
+            playSound('slice');
+            updateLabView();
+        }
+
+        function updateLabView() {
+            const { denom, numer } = appState.operate;
+            const showLabels = document.getElementById('toggle-slice-labels').checked;
+
+            document.getElementById('display-denom-val').textContent = denom;
+            document.getElementById('display-numer-val').textContent = numer;
+            document.getElementById('slider-numer-max-hint').textContent = `Maks: ${denom} irisan`;
+
+            renderPizzaSVG('svg-pizza-main', denom, numer, showLabels, 'pepperoni');
+            renderFractionBar('fraction-bar-main', denom, numer, 'bg-gradient-to-r from-[#E85D04] to-[#D00000]');
+            document.getElementById('bar-label-main').textContent = `${numer} / ${denom}`;
+            document.getElementById('badge-unit-fraction').textContent = `1 irisan = 1/${denom} loyang`;
+
+            document.getElementById('math-numer').textContent = numer;
+            document.getElementById('math-denom').textContent = denom;
+
+            const ratio = numer / denom;
+            document.getElementById('math-decimal').textContent = formatDecimal(ratio);
+            document.getElementById('math-percent').textContent = formatPercent(ratio);
+
+            const simpBadge = document.getElementById('simplest-form-badge');
+            if (numer > 0) {
+                const divisor = gcd(numer, denom);
+                if (divisor > 1) {
+                    simpBadge.classList.remove('hidden');
+                    simpBadge.textContent = `Bentuk Sederhana: ${numer / divisor}/${denom / divisor}`;
+                } else {
+                    simpBadge.classList.add('hidden');
+                }
+            } else {
+                simpBadge.classList.add('hidden');
+            }
+
+            const expEl = document.getElementById('dynamic-explanation');
+            if (numer === 0) {
+                expEl.innerHTML = `Belum ada irisan pizza yang dipilih (<strong>0/${denom} = 0</strong>). Geser <em>Slider Pembilang</em> untuk mengangkat irisan!`;
+            } else if (numer === denom) {
+                expEl.innerHTML = `Kamu mengambil seluruh <strong>${numer} dari ${denom}</strong> irisan pizza. Ini membentuk <strong>1 loyang utuh (100%)</strong>!`;
+            } else {
+                expEl.innerHTML = `Kamu memilih <strong>${numer}</strong> dari <strong>${denom}</strong> irisan pizza sama besar. Setiap 1 potong bernilai <strong>1/${denom}</strong> bagian utuh.`;
+            }
+        }
+
+        // --- MODE B: PEMBANDINGAN DUA PECAHAN PIZZA (PIZZA A VS PIZZA B) ---
+        function applyComparePreset(nA, dA, nB, dB) {
+            const sDenA = document.getElementById('cmp-slider-denom-a');
+            const sNumA = document.getElementById('cmp-slider-numer-a');
+            const sDenB = document.getElementById('cmp-slider-denom-b');
+            const sNumB = document.getElementById('cmp-slider-numer-b');
+
+            sDenA.value = dA;
+            sNumA.max = dA;
+            sNumA.value = nA;
+
+            sDenB.value = dB;
+            sNumB.max = dB;
+            sNumB.value = nB;
+
+            playSound('slice');
+            updateCompareDashboard();
+        }
+
+        function stepComparePizza(pizzaWhich, type, delta) {
+            const isA = pizzaWhich === 'A';
+            const denSlider = document.getElementById(isA ? 'cmp-slider-denom-a' : 'cmp-slider-denom-b');
+            const numSlider = document.getElementById(isA ? 'cmp-slider-numer-a' : 'cmp-slider-numer-b');
+
+            if (type === 'denom') {
+                denSlider.value = Math.max(1, Math.min(12, parseInt(denSlider.value, 10) + delta));
+            } else {
+                const maxVal = parseInt(denSlider.value, 10);
+                numSlider.value = Math.max(0, Math.min(maxVal, parseInt(numSlider.value, 10) + delta));
+            }
+            playSound('slice');
+            updateCompareDashboard();
+        }
+
+        function updateCompareDashboard() {
+            const showLabels = document.getElementById('toggle-slice-labels').checked;
+
+            // Baca & sinkronisasi Pizza A
+            const dA = parseInt(document.getElementById('cmp-slider-denom-a').value, 10);
+            const sNumA = document.getElementById('cmp-slider-numer-a');
+            sNumA.max = dA;
+            let nA = parseInt(sNumA.value, 10);
+            if (nA > dA) {
+                nA = dA;
+                sNumA.value = nA;
+            }
+
+            // Baca & sinkronisasi Pizza B
+            const dB = parseInt(document.getElementById('cmp-slider-denom-b').value, 10);
+            const sNumB = document.getElementById('cmp-slider-numer-b');
+            sNumB.max = dB;
+            let nB = parseInt(sNumB.value, 10);
+            if (nB > dB) {
+                nB = dB;
+                sNumB.value = nB;
+            }
+
+            appState.operate.cmpDenomA = dA;
+            appState.operate.cmpNumerA = nA;
+            appState.operate.cmpDenomB = dB;
+            appState.operate.cmpNumerB = nB;
+
+            const ratioA = nA / dA;
+            const ratioB = nB / dB;
+
+            // Update UI Pizza A
+            document.getElementById('cmp-unit-a').textContent = `1 potong = 1/${dA}`;
+            document.getElementById('cmp-denom-a-val').textContent = dA;
+            document.getElementById('cmp-numer-a-val').textContent = nA;
+            document.getElementById('cmp-summary-numer-a').textContent = nA;
+            document.getElementById('cmp-summary-denom-a').textContent = dA;
+            document.getElementById('cmp-dec-pct-a').textContent = `${formatDecimal(ratioA)} • ${formatPercent(ratioA)}`;
+            renderPizzaSVG('svg-cmp-pizza-a', dA, nA, showLabels, 'pepperoni');
+            renderFractionBar('cmp-mini-bar-a', dA, nA, 'bg-gradient-to-r from-[#E85D04] to-[#D00000]');
+
+            // Update UI Pizza B
+            document.getElementById('cmp-unit-b').textContent = `1 potong = 1/${dB}`;
+            document.getElementById('cmp-denom-b-val').textContent = dB;
+            document.getElementById('cmp-numer-b-val').textContent = nB;
+            document.getElementById('cmp-summary-numer-b').textContent = nB;
+            document.getElementById('cmp-summary-denom-b').textContent = dB;
+            document.getElementById('cmp-dec-pct-b').textContent = `${formatDecimal(ratioB)} • ${formatPercent(ratioB)}`;
+            renderPizzaSVG('svg-cmp-pizza-b', dB, nB, showLabels, 'veggie');
+            renderFractionBar('cmp-mini-bar-b', dB, nB, 'bg-gradient-to-r from-[#15803D] to-[#2B9348]');
+
+            // Update Kartu Simbol Tengah
+            document.getElementById('cmp-mid-num-a').textContent = nA;
+            document.getElementById('cmp-mid-den-a').textContent = dA;
+            document.getElementById('cmp-mid-num-b').textContent = nB;
+            document.getElementById('cmp-mid-den-b').textContent = dB;
+
+            // Update Aligned Fraction Bars (Batang Sejajar)
+            document.getElementById('cmp-aligned-lbl-a').textContent = `${nA}/${dA}`;
+            document.getElementById('cmp-aligned-pct-a').textContent = formatPercent(ratioA);
+            renderFractionBar('cmp-aligned-bar-a', dA, nA, 'bg-gradient-to-r from-[#E85D04] to-[#D00000]');
+
+            document.getElementById('cmp-aligned-lbl-b').textContent = `${nB}/${dB}`;
+            document.getElementById('cmp-aligned-pct-b').textContent = formatPercent(ratioB);
+            renderFractionBar('cmp-aligned-bar-b', dB, nB, 'bg-gradient-to-r from-[#15803D] to-[#2B9348]');
+
+            // Hitung Selisih Pecahan dalam bentuk sederhana
+            const kpkVal = lcm(dA, dB);
+            const eqNumA = nA * (kpkVal / dA);
+            const eqNumB = nB * (kpkVal / dB);
+            const diffNum = Math.abs(eqNumA - eqNumB);
+            const diffBadge = document.getElementById('cmp-diff-badge');
+            if (diffNum === 0) {
+                diffBadge.textContent = 'Selisih: 0 (Sama Besar)';
+            } else {
+                const g = gcd(diffNum, kpkVal);
+                diffBadge.textContent = `Selisih: ${diffNum / g}/${kpkVal / g}`;
+            }
+
+            // Update Status Simbol & Warna Indikator
+            const symbolCard = document.getElementById('cmp-symbol-card');
+            const bigSymbol = document.getElementById('cmp-big-symbol');
+            const relationTitle = document.getElementById('cmp-relation-title');
+            const explanationEl = document.getElementById('cmp-math-explanation');
+
+            const isEqual = Math.abs(ratioA - ratioB) < 0.0001;
+
+            if (isEqual) {
+                symbolCard.className = 'rounded-2xl p-4 border-2 border-emerald-300 bg-emerald-50/90 text-center transition-all';
+                bigSymbol.className = 'w-16 h-16 rounded-2xl bg-[#2B9348] text-white font-display text-4xl font-bold flex items-center justify-center shadow-md';
+                bigSymbol.textContent = '=';
+                relationTitle.className = 'font-display text-base sm:text-lg font-bold text-[#2B9348] mt-2.5';
+                relationTitle.textContent = 'Senilai / Sama Besar (=)';
+            } else if (ratioA < ratioB) {
+                symbolCard.className = 'rounded-2xl p-4 border-2 border-indigo-300 bg-indigo-50/85 text-center transition-all';
+                bigSymbol.className = 'w-16 h-16 rounded-2xl bg-indigo-600 text-white font-display text-4xl font-bold flex items-center justify-center shadow-md';
+                bigSymbol.textContent = '<';
+                relationTitle.className = 'font-display text-base sm:text-lg font-bold text-indigo-900 mt-2.5';
+                relationTitle.textContent = 'Pizza A Lebih Kecil Dari Pizza B';
+            } else {
+                symbolCard.className = 'rounded-2xl p-4 border-2 border-orange-300 bg-orange-50/85 text-center transition-all';
+                bigSymbol.className = 'w-16 h-16 rounded-2xl bg-[#E85D04] text-white font-display text-4xl font-bold flex items-center justify-center shadow-md';
+                bigSymbol.textContent = '>';
+                relationTitle.className = 'font-display text-base sm:text-lg font-bold text-[#E85D04] mt-2.5';
+                relationTitle.textContent = 'Pizza A Lebih Besar Dari Pizza B';
+            }
+
+            // Penjelasan Matematis Otomatis (KPK & Faktor Pengali)
+            if (nA === 0 && nB === 0) {
+                explanationEl.innerHTML = `Kedua pizza belum memiliki potongan yang dipilih (<strong>0/${dA} = 0</strong> dan <strong>0/${dB} = 0</strong>), sehingga nilainya sama besar (<strong>0 = 0</strong>).`;
+            } else if (dA === dB) {
+                if (nA === nB) {
+                    explanationEl.innerHTML = `Kedua pizza dipotong menjadi <strong>${dA} irisan</strong> sama besar dan sama-sama diambil <strong>${nA} potong</strong>, sehingga <strong>${nA}/${dA} = ${nB}/${dB}</strong>.`;
+                } else {
+                    const sign = nA < nB ? '&lt;' : '&gt;';
+                    const word = nA < nB ? 'lebih kecil dari' : 'lebih besar dari';
+                    explanationEl.innerHTML = `Karena penyebut keduanya sudah sama (<strong>${dA}</strong>), ukuran tiap irisan identik (1/${dA}). Cukup bandingkan pembilangnya: <strong>${nA} ${sign} ${nB}</strong>, maka Pizza A ${word} Pizza B.`;
+                }
+            } else if (isEqual) {
+                if (dB % dA === 0 && nA > 0) {
+                    const factor = dB / dA;
+                    explanationEl.innerHTML = `Pecahan <strong>${nA}/${dA}</strong> dan <strong>${nB}/${dB}</strong> adalah <strong>SENILAI (=)</strong> karena pembilang dan penyebut <strong>${nA}/${dA}</strong> sama-sama dikalikan faktor <strong>${factor}</strong> menjadi <strong>${nB}/${dB}</strong> (keduanya bernilai <strong>${formatPercent(ratioA)}</strong>).`;
+                } else if (dA % dB === 0 && nB > 0) {
+                    const factor = dA / dB;
+                    explanationEl.innerHTML = `Pecahan <strong>${nA}/${dA}</strong> dan <strong>${nB}/${dB}</strong> adalah <strong>SENILAI (=)</strong> karena pembilang dan penyebut <strong>${nA}/${dA}</strong> sama-sama dibagi faktor <strong>${factor}</strong> menjadi <strong>${nB}/${dB}</strong> (keduanya bernilai <strong>${formatPercent(ratioA)}</strong>).`;
+                } else {
+                    explanationEl.innerHTML = `Karena KPK dari <strong>${dA}</strong> dan <strong>${dB}</strong> adalah <strong>${kpkVal}</strong>, maka <strong>${nA}/${dA} = ${eqNumA}/${kpkVal}</strong> dan <strong>${nB}/${dB} = ${eqNumB}/${kpkVal}</strong>. Karena keduanya sama-sama <strong>${eqNumA}/${kpkVal}</strong>, maka Pizza A dan Pizza B <strong>SENILAI (=)</strong>.`;
+                }
+            } else {
+                const sign = eqNumA < eqNumB ? '&lt;' : '&gt;';
+                const word = eqNumA < eqNumB ? 'lebih kecil dari' : 'lebih besar dari';
+                explanationEl.innerHTML = `Karena KPK dari <strong>${dA}</strong> dan <strong>${dB}</strong> adalah <strong>${kpkVal}</strong>, maka <strong>${nA}/${dA} = ${eqNumA}/${kpkVal}</strong> dan <strong>${nB}/${dB} = ${eqNumB}/${kpkVal}</strong>. Karena <strong>${eqNumA}/${kpkVal} ${sign} ${eqNumB}/${kpkVal}</strong>, maka Pizza A ${word} Pizza B.`;
+            }
+        }
+
+        // ==================== 4. TAB DISCOVER (3 MISI / SESI DARI BANK 18 MISI) ====================
+        function startNewDiscoverSession(playFeedback) {
+            const prevIds = appState.discover.sessionMissionIds;
+            let candidatePool = discoverMissionBank.filter(m => !prevIds.includes(m.id));
+            if (candidatePool.length < 3) {
+                candidatePool = [...discoverMissionBank];
+            }
+
+            const unmastered = candidatePool.filter(m => !appState.discover.masteredMissionIds.includes(m.id));
+            let selected = [];
+            if (unmastered.length >= 3) {
+                selected = shuffleArray(unmastered).slice(0, 3);
+            } else {
+                const rest = candidatePool.filter(m => !unmastered.some(u => u.id === m.id));
+                selected = [...shuffleArray(unmastered), ...shuffleArray(rest)].slice(0, 3);
+            }
+
+            appState.discover.previousSessionIds = [...prevIds];
+            appState.discover.sessionMissionIds = selected.map(m => m.id);
+            appState.discover.activeMissionId = selected[0].id;
+            appState.discover.sessionSolvedIds = [];
+            appState.discover.sessionBonusAwarded = false;
+            appState.discover.hintLevel = 0;
+
+            if (playFeedback) playSound('click');
+            renderDiscoverSessionUI();
+        }
+
+        function selectDiscoverMission(missionId) {
+            appState.discover.activeMissionId = missionId;
+            appState.discover.hintLevel = 0;
+            playSound('click');
+            renderDiscoverSessionUI();
+        }
+
+        function renderDiscoverSessionUI() {
+            const { sessionMissionIds, activeMissionId, sessionSolvedIds, masteredMissionIds } = appState.discover;
+
+            const solvedCount = sessionSolvedIds.length;
+            document.getElementById('discover-session-label').textContent = `Progres Sesi: Misi ${solvedCount}/3 Selesai`;
+            document.getElementById('header-session-progress').textContent = `Misi ${solvedCount}/3`;
+
+            const pillsContainer = document.getElementById('discover-session-pills');
+            pillsContainer.innerHTML = sessionMissionIds.map((mId, idx) => {
+                const isDone = sessionSolvedIds.includes(mId);
+                return isDone
+                    ? `<span class="w-7 h-7 rounded-full bg-[#2B9348] text-white flex items-center justify-center text-xs font-bold shadow-xs">✓</span>`
+                    : `<span class="w-7 h-7 rounded-full bg-white border-2 border-amber-300 flex items-center justify-center text-xs font-bold text-slate-500">${idx + 1}</span>`;
+            }).join('');
+
+            const totalMastered = masteredMissionIds.length;
+            document.getElementById('discover-mastery-label').textContent = `Total Penguasaan: ${totalMastered} / ${discoverMissionBank.length} Misi Terkuasai`;
+            document.getElementById('discover-mastery-bar').style.width = `${Math.round((totalMastered / discoverMissionBank.length) * 100)}%`;
+            document.getElementById('badge-tab-discover').textContent = `${totalMastered}/${discoverMissionBank.length} Misi`;
+
+            const cardsContainer = document.getElementById('discover-session-cards');
+            cardsContainer.innerHTML = sessionMissionIds.map((mId, idx) => {
+                const m = discoverMissionBank.find(item => item.id === mId);
+                const isActive = m.id === activeMissionId;
+                const isSolved = sessionSolvedIds.includes(m.id);
+
+                let borderClass = 'border-slate-200 bg-white hover:border-orange-300';
+                if (isActive && isSolved) borderClass = 'border-[#2B9348] bg-emerald-50/40 ring-2 ring-emerald-200';
+                else if (isActive) borderClass = 'border-[#E85D04] bg-orange-50/40 ring-2 ring-orange-200';
+                else if (isSolved) borderClass = 'border-emerald-300 bg-emerald-50/20';
+
+                return `
+                    <div onclick="selectDiscoverMission(${m.id})" class="cursor-pointer rounded-2xl p-4 sm:p-5 border-2 transition flex flex-col justify-between gap-3 ${borderClass}">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">Misi ${idx + 1} • ${m.category}</span>
+                                ${isSolved
+                                    ? '<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#2B9348]">✓ Selesai</span>'
+                                    : (isActive ? '<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#E85D04] text-white">Aktif</span>' : '')
+                                }
+                            </div>
+                            <h3 class="font-display text-base sm:text-lg font-bold text-slate-900">${m.title}</h3>
+                            <p class="text-xs text-slate-600 line-clamp-2">${m.prompt}</p>
+                        </div>
+                        <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-[11px] font-semibold text-slate-400">Bank Misi #${m.id}</span>
+                            <span class="text-xs font-bold ${isActive ? 'text-[#E85D04]' : 'text-slate-600'}">
+                                ${isActive ? 'Sedang Dikerjakan' : 'Pilih Misi →'}
+                            </span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const activeMission = discoverMissionBank.find(item => item.id === activeMissionId) || discoverMissionBank[0];
+            const activeSolved = sessionSolvedIds.includes(activeMission.id);
+
+            document.getElementById('wb-mission-category').textContent = `${activeMission.category} (Misi #${activeMission.id})`;
+            document.getElementById('wb-mission-title').textContent = activeMission.title;
+            document.getElementById('wb-mission-prompt').textContent = activeMission.prompt;
+
+            const statusEl = document.getElementById('wb-mission-status');
+            if (activeSolved) {
+                statusEl.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-[#2B9348]';
+                statusEl.textContent = '✓ Misi Terbukti';
+            } else {
+                statusEl.className = 'text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800';
+                statusEl.textContent = 'Menunggu Pembuktian';
+            }
+
+            document.getElementById('wb-mission-hint-box-1').classList.add('hidden');
+            document.getElementById('wb-mission-hint-box-2').classList.add('hidden');
+            document.getElementById('btn-disc-hint-text').textContent = 'Minta Petunjuk (1/2)';
+            document.getElementById('btn-disc-hint').disabled = false;
+            document.getElementById('btn-disc-hint').classList.remove('opacity-50');
+            document.getElementById('wb-mission-feedback').classList.add('hidden');
+
+            updateDiscoverPizza('init');
+        }
+
+        function stepDiscoverSlider(type, delta) {
+            if (type === 'denom') {
+                const s = document.getElementById('disc-slider-denom');
+                s.value = Math.max(1, Math.min(12, parseInt(s.value, 10) + delta));
+            } else {
+                const s = document.getElementById('disc-slider-numer');
+                const maxVal = parseInt(document.getElementById('disc-slider-denom').value, 10);
+                s.value = Math.max(0, Math.min(maxVal, parseInt(s.value, 10) + delta));
+            }
+            updateDiscoverPizza('step');
+        }
+
+        function updateDiscoverPizza(source) {
+            const dSlider = document.getElementById('disc-slider-denom');
+            const nSlider = document.getElementById('disc-slider-numer');
+
+            const d = parseInt(dSlider.value, 10);
+            nSlider.max = d;
+            let n = parseInt(nSlider.value, 10);
+            if (n > d) {
+                n = d;
+                nSlider.value = n;
+            }
+
+            appState.discover.denom = d;
+            appState.discover.numer = n;
+
+            document.getElementById('disc-denom-val').textContent = d;
+            document.getElementById('disc-numer-val').textContent = n;
+            document.getElementById('disc-fraction-readout').textContent = `${n} / ${d}`;
+            document.getElementById('disc-bar-label').textContent = `${n} / ${d}`;
+
+            if (source !== 'init') playSound('slice');
+            renderPizzaSVG('svg-pizza-discover', d, n, true, 'pepperoni');
+            renderFractionBar('fraction-bar-discover', d, n, 'bg-gradient-to-r from-[#E85D04] to-[#D00000]');
+        }
+
+        function requestDiscoverHint() {
+            const m = discoverMissionBank.find(item => item.id === appState.discover.activeMissionId);
+            if (!m) return;
+
+            if (appState.discover.hintLevel === 0) {
+                appState.discover.hintLevel = 1;
+                document.getElementById('wb-mission-hint-text-1').textContent = m.hint1;
+                document.getElementById('wb-mission-hint-box-1').classList.remove('hidden');
+                document.getElementById('btn-disc-hint-text').textContent = 'Petunjuk Strategi (2/2)';
+                playSound('click');
+            } else if (appState.discover.hintLevel === 1) {
+                appState.discover.hintLevel = 2;
+                document.getElementById('wb-mission-hint-text-2').textContent = m.hint2;
+                document.getElementById('wb-mission-hint-box-2').classList.remove('hidden');
+                document.getElementById('btn-disc-hint-text').textContent = 'Semua Petunjuk Aktif';
+                document.getElementById('btn-disc-hint').disabled = true;
+                document.getElementById('btn-disc-hint').classList.add('opacity-50');
+                playSound('click');
+            }
+        }
+
+        function verifyActiveDiscoverMission() {
+            const m = discoverMissionBank.find(item => item.id === appState.discover.activeMissionId);
+            if (!m) return;
+
+            const { numer, denom } = appState.discover;
+            const fb = document.getElementById('wb-mission-feedback');
+            fb.classList.remove('hidden');
+
+            if (m.validate(numer, denom)) {
+                let extraMsg = '';
+                let wonBonus = false;
+
+                if (!appState.discover.sessionSolvedIds.includes(m.id)) {
+                    appState.discover.sessionSolvedIds.push(m.id);
+                    addScore(20);
+                    extraMsg = ' (+20 XP)';
+                }
+
+                if (!appState.discover.masteredMissionIds.includes(m.id)) {
+                    appState.discover.masteredMissionIds.push(m.id);
+                }
+
+                if (appState.discover.sessionSolvedIds.length === 3 && !appState.discover.sessionBonusAwarded) {
+                    appState.discover.sessionBonusAwarded = true;
+                    addScore(30);
+                    wonBonus = true;
+                    launchConfetti();
+                    extraMsg += ' 🎉 BONUS SESI LENGKAP +30 XP!';
+                }
+
+                playSound(wonBonus ? 'win' : 'correct');
+                renderDiscoverSessionUI();
+
+                const fbAfter = document.getElementById('wb-mission-feedback');
+                fbAfter.classList.remove('hidden');
+                fbAfter.className = 'rounded-2xl p-3.5 border-2 text-xs sm:text-sm font-semibold animate-pop bg-emerald-50 border-emerald-300 text-[#2B9348]';
+                fbAfter.textContent = `✅ ${m.successMsg}${extraMsg}`;
+            } else {
+                playSound('wrong');
+                fb.className = 'rounded-2xl p-3.5 border-2 text-xs sm:text-sm font-semibold animate-pop bg-red-50 border-red-300 text-[#D00000]';
+                fb.textContent = `❌ Sajian saat ini (${numer}/${denom}) belum memenuhi syarat misi. Coba sesuaikan potongan atau gunakan "Minta Petunjuk".`;
+            }
+        }
+
+        function openAllMissionsModal() {
+            const grid = document.getElementById('all-missions-grid');
+            grid.innerHTML = discoverMissionBank.map(m => {
+                const isMastered = appState.discover.masteredMissionIds.includes(m.id);
+                return `
+                    <div class="p-3.5 rounded-2xl border ${isMastered ? 'bg-emerald-50/70 border-emerald-300' : 'bg-slate-50 border-slate-200'} flex items-start justify-between gap-2">
+                        <div>
+                            <div class="text-[11px] font-bold text-slate-500">#${m.id} • ${m.category}</div>
+                            <div class="font-display font-bold text-sm text-slate-900">${m.title}</div>
+                        </div>
+                        <span class="text-xs font-bold px-2 py-0.5 rounded-full shrink-0 ${isMastered ? 'bg-emerald-100 text-[#2B9348]' : 'bg-slate-200 text-slate-600'}">
+                            ${isMastered ? '✓ Terkuasai' : 'Belum'}
+                        </span>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('missions-list-modal').classList.remove('hidden');
+            playSound('click');
+        }
+
+        function closeAllMissionsModal() {
+            document.getElementById('missions-list-modal').classList.add('hidden');
+        }
+
+        // ==================== 5. TAB EVALUATE (GIM 36 PESANAN PELANGGAN) ====================
+        function startEvaluateGame(mode) {
+            const lvl1 = customerOrderBank.filter(o => o.level === 1);
+            const lvl2 = customerOrderBank.filter(o => o.level === 2);
+            const lvl3 = customerOrderBank.filter(o => o.level === 3);
+
+            let selectedOrders = [];
+            let modeTitle = '';
+
+            if (mode === 'campaign') {
+                modeTitle = 'Mode Kampanye (9 Pesanan)';
+                selectedOrders = [
+                    ...shuffleArray(lvl1).slice(0, 3),
+                    ...shuffleArray(lvl2).slice(0, 3),
+                    ...shuffleArray(lvl3).slice(0, 3)
+                ];
+            } else if (mode === 'level1') {
+                modeTitle = 'Latihan Level 1 (8 Pesanan)';
+                selectedOrders = shuffleArray(lvl1).slice(0, 8);
+            } else if (mode === 'level2') {
+                modeTitle = 'Latihan Level 2 (8 Pesanan)';
+                selectedOrders = shuffleArray(lvl2).slice(0, 8);
+            } else {
+                modeTitle = 'Latihan Level 3 (8 Pesanan)';
+                selectedOrders = shuffleArray(lvl3).slice(0, 8);
+            }
+
+            appState.game.mode = mode;
+            appState.game.modeTitle = modeTitle;
+            appState.game.activeOrders = selectedOrders;
+            appState.game.currentIndex = 0;
+            appState.game.lives = 3;
+            appState.game.streak = 0;
+            appState.game.maxStreak = 0;
+            appState.game.roundScore = 0;
+            appState.game.correctCount = 0;
+
+            document.getElementById('game-mode-screen').classList.add('hidden');
+            document.getElementById('game-summary-screen').classList.add('hidden');
+            document.getElementById('game-active-container').classList.remove('hidden');
+
+            playSound('click');
+            loadCurrentGameOrder();
+        }
+
+        function returnToGameModeSelect() {
+            document.getElementById('game-active-container').classList.add('hidden');
+            document.getElementById('game-summary-screen').classList.add('hidden');
+            document.getElementById('game-mode-screen').classList.remove('hidden');
+            playSound('click');
+        }
+
+        function restartSameGameMode() {
+            startEvaluateGame(appState.game.mode);
+        }
+
+        function loadCurrentGameOrder() {
+            const { activeOrders, currentIndex } = appState.game;
+            if (currentIndex >= activeOrders.length) {
+                showGameEndSummary(true);
+                return;
+            }
+
+            const order = activeOrders[currentIndex];
+            appState.game.hintLevel = 0;
+            appState.game.answeredCurrent = false;
+
+            document.getElementById('game-mode-badge').textContent = appState.game.modeTitle;
+            document.getElementById('game-level-badge').textContent = order.levelLabel;
+            document.getElementById('game-question-counter').textContent = `Pesanan ${currentIndex + 1} / ${activeOrders.length}`;
+            document.getElementById('game-streak-counter').textContent = `🔥 Streak: ${appState.game.streak}`;
+            document.getElementById('header-session-progress').textContent = `Game ${currentIndex + 1}/${activeOrders.length}`;
+
+            document.getElementById('customer-avatar').textContent = order.avatar;
+            document.getElementById('customer-name').textContent = `${order.customer} (Pesanan #${currentIndex + 1})`;
+            document.getElementById('customer-tag').textContent = order.tag;
+            document.getElementById('customer-order-prompt').innerHTML = `"${order.prompt}"`;
+
+            document.getElementById('game-hint-box-1').classList.add('hidden');
+            document.getElementById('game-hint-box-2').classList.add('hidden');
+            document.getElementById('btn-game-hint-text').textContent = 'Minta Petunjuk (Hint 1/2)';
+            document.getElementById('btn-game-hint').disabled = false;
+            document.getElementById('btn-game-hint').classList.remove('opacity-50');
+
+            document.getElementById('game-feedback-banner').classList.add('hidden');
+            document.getElementById('btn-serve-pizza').classList.remove('hidden');
+            document.getElementById('btn-next-order').classList.add('hidden');
+
+            updateGameLivesDisplay();
+            updateGamePizza('init');
+        }
+
+        function stepGameSlider(type, delta) {
+            if (type === 'denom') {
+                const s = document.getElementById('game-slider-denom');
+                s.value = Math.max(1, Math.min(12, parseInt(s.value, 10) + delta));
+            } else {
+                const s = document.getElementById('game-slider-numer');
+                const maxVal = parseInt(document.getElementById('game-slider-denom').value, 10);
+                s.value = Math.max(0, Math.min(maxVal, parseInt(s.value, 10) + delta));
+            }
+            updateGamePizza('step');
+        }
+
+        function updateGamePizza(source) {
+            const dSlider = document.getElementById('game-slider-denom');
+            const nSlider = document.getElementById('game-slider-numer');
+
+            const d = parseInt(dSlider.value, 10);
+            nSlider.max = d;
+            let n = parseInt(nSlider.value, 10);
+            if (n > d) {
+                n = d;
+                nSlider.value = n;
+            }
+
+            appState.game.denom = d;
+            appState.game.numer = n;
+
+            document.getElementById('game-denom-val').textContent = d;
+            document.getElementById('game-numer-val').textContent = n;
+            document.getElementById('game-current-frac').textContent = `${n} / ${d}`;
+
+            if (source !== 'init') playSound('slice');
+            renderPizzaSVG('svg-pizza-game', d, n, true, 'pepperoni');
+        }
+
+        function requestGameHint() {
+            const order = appState.game.activeOrders[appState.game.currentIndex];
+            if (!order) return;
+
+            if (appState.game.hintLevel === 0) {
+                appState.game.hintLevel = 1;
+                document.getElementById('game-hint-box-1').classList.remove('hidden');
+                document.getElementById('game-hint-text-1').textContent = order.hint1;
+                document.getElementById('btn-game-hint-text').textContent = 'Petunjuk Visual (Hint 2/2)';
+                playSound('click');
+            } else if (appState.game.hintLevel === 1) {
+                appState.game.hintLevel = 2;
+                document.getElementById('game-hint-box-2').classList.remove('hidden');
+                document.getElementById('game-hint-target-bar').style.width = `${Math.round(order.targetRatio * 100)}%`;
+                document.getElementById('btn-game-hint-text').textContent = 'Semua Petunjuk Aktif';
+                document.getElementById('btn-game-hint').disabled = true;
+                document.getElementById('btn-game-hint').classList.add('opacity-50');
+                playSound('click');
+            }
+        }
+
+        function submitGameOrder() {
+            if (appState.game.answeredCurrent) return;
+
+            const order = appState.game.activeOrders[appState.game.currentIndex];
+            const { numer, denom } = appState.game;
+            const banner = document.getElementById('game-feedback-banner');
+            banner.classList.remove('hidden');
+
+            if (order.validate(numer, denom)) {
+                appState.game.answeredCurrent = true;
+                appState.game.correctCount += 1;
+                appState.game.streak += 1;
+                if (appState.game.streak > appState.game.maxStreak) {
+                    appState.game.maxStreak = appState.game.streak;
+                }
+
+                const basePts = appState.game.hintLevel === 0 ? 100 : (appState.game.hintLevel === 1 ? 75 : 50);
+                const streakBonus = appState.game.streak >= 2 ? (appState.game.streak - 1) * 15 : 0;
+                const totalEarned = basePts + streakBonus;
+
+                appState.game.roundScore += totalEarned;
+                addScore(totalEarned);
+                playSound('correct');
+                launchConfetti();
+
+                document.getElementById('game-streak-counter').textContent = `🔥 Streak: ${appState.game.streak}`;
+                banner.className = 'rounded-2xl p-4 border-2 bg-emerald-50 border-emerald-300 text-emerald-950 text-xs sm:text-sm font-medium animate-pop';
+                banner.innerHTML = `
+                    <div class="font-display font-bold text-base text-[#2B9348]">
+                        ✅ Pesanan Sempurna! (+${totalEarned} XP${streakBonus > 0 ? ` termasuk Bonus Streak +${streakBonus}` : ''})
+                    </div>
+                    <p class="mt-1">${order.explanation}</p>
+                `;
+
+                document.getElementById('btn-serve-pizza').classList.add('hidden');
+                document.getElementById('btn-next-order').classList.remove('hidden');
+            } else {
+                appState.game.streak = 0;
+                appState.game.lives -= 1;
+                updateGameLivesDisplay();
+                document.getElementById('game-streak-counter').textContent = '🔥 Streak: 0';
+                playSound('wrong');
+
+                const userRatio = numer / denom;
+                let diagMsg = `Sajianmu saat ini adalah <strong>${numer}/${denom}</strong>. `;
+                if (Math.abs(userRatio - order.targetRatio) < 0.0001) {
+                    diagMsg += `Nilainya sudah senilai, namun perhatikan syarat khusus jumlah irisan (penyebut) yang diminta pelanggan!`;
+                } else if (userRatio > order.targetRatio) {
+                    diagMsg += `Porsi pizza yang kamu pilih masih terlalu besar dibandingkan pesanan pelanggan.`;
+                } else {
+                    diagMsg += `Porsi pizza yang kamu pilih masih terlalu kecil dibandingkan pesanan pelanggan.`;
+                }
+
+                banner.className = 'rounded-2xl p-4 border-2 bg-red-50 border-red-300 text-red-950 text-xs sm:text-sm font-medium animate-pop';
+                banner.innerHTML = `
+                    <div class="font-display font-bold text-base text-[#D00000]">⚠️ Pesanan Belum Sesuai! (-1 Nyawa)</div>
+                    <p class="mt-1">${diagMsg}</p>
+                `;
+
+                if (appState.game.lives <= 0) {
+                    setTimeout(() => showGameEndSummary(false), 1200);
+                }
+            }
+        }
+
+        function nextGameOrder() {
+            appState.game.currentIndex += 1;
+            playSound('click');
+            loadCurrentGameOrder();
+        }
+
+        function updateGameLivesDisplay() {
+            const safeLives = Math.max(0, appState.game.lives);
+            document.getElementById('game-lives-display').textContent = '❤️'.repeat(safeLives) + '🖤'.repeat(3 - safeLives);
+        }
+
+        function showGameEndSummary(isVictory) {
+            document.getElementById('game-active-container').classList.add('hidden');
+            const summary = document.getElementById('game-summary-screen');
+            summary.classList.remove('hidden');
+
+            const totalAsked = Math.max(1, appState.game.currentIndex + (isVictory ? 0 : 1));
+            const accuracy = Math.min(100, Math.round((appState.game.correctCount / totalAsked) * 100));
+
+            document.getElementById('summary-round-score').textContent = appState.game.roundScore;
+            document.getElementById('summary-accuracy').textContent = `${accuracy}%`;
+            document.getElementById('summary-max-streak').textContent = `🔥 ${appState.game.maxStreak}`;
+            document.getElementById('summary-rank').textContent = document.getElementById('header-rank').textContent;
+
+            if (isVictory) {
+                playSound('win');
+                launchConfetti();
+                document.getElementById('summary-emoji').textContent = '🏆';
+                document.getElementById('summary-title').textContent = 'Luar Biasa! Semua Pesanan Tersaji!';
+                document.getElementById('summary-desc').textContent = `Kamu berhasil menuntaskan ${appState.game.modeTitle} dengan ketepatan konsep bilangan pecahan yang hebat!`;
+            } else {
+                document.getElementById('summary-emoji').textContent = '🍕';
+                document.getElementById('summary-title').textContent = 'Nyawa Habis — Ayo Coba Lagi!';
+                document.getElementById('summary-desc').textContent = 'Gunakan tab Operate (Lab & Pembandingan Pizza) untuk berlatih membandingkan pecahan, lalu mulai ronde baru!';
+            }
+        }
+
+        // ==================== 6. SKOR XP, GELAR KOKI & CONFETTI ====================
+        function addScore(points) {
+            appState.score += points;
+            document.getElementById('header-score').textContent = appState.score;
+
+            const rankEl = document.getElementById('header-rank');
+            if (appState.score >= 700) {
+                rankEl.textContent = 'Master Chef Pecahan 🏆';
+            } else if (appState.score >= 300) {
+                rankEl.textContent = 'Koki Andal ⭐';
+            } else if (appState.score >= 100) {
+                rankEl.textContent = 'Asisten Koki 🍕';
+            } else {
+                rankEl.textContent = 'Koki Magang';
+            }
+        }
+
+        function launchConfetti() {
+            const colors = ['#E85D04', '#D00000', '#FFBA08', '#2B9348', '#2563EB'];
+            for (let i = 0; i < 36; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece rounded-xs';
+                piece.style.left = (Math.random() * 100) + 'vw';
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.animationDuration = (1.5 + Math.random() * 1.1) + 's';
+                document.body.appendChild(piece);
+                setTimeout(() => piece.remove(), 2600);
+            }
+        }
+
+        // ==================== INISIALISASI HALAMAN ====================
+        window.onload = function () {
+            setContextExample(1, 4);
+            updateLabView();
+            updateCompareDashboard();
+            startNewDiscoverSession(false);
+        };
+    </script>
+</body>
+</html>
